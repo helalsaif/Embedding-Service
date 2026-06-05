@@ -1,0 +1,45 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Virtual environments
+.venv/
+venv/
+
+# Build / packaging
+build/
+dist/
+*.egg-info/
+/.hatch/
+.tox/
+
+# Test / tooling caches
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.pytype/
+.coverage
+coverage.xml
+htmlcov/
+
+# Type checker / linters
+.vscode/
+.idea/
+.project
+.classpath
+
+# Framework / runtime
+.env
+.env.*
+*.log
+
+# Jupyter (if used)
+.ipynb_checkpoints/
+
+# Cursor IDE
+.cursor/
+
+# macOS
+.DS_Store
+
