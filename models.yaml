@@ -1,1 +1,9 @@
-[]
+- name: minilm
+  hf_model_id: all-MiniLM-L6-v2
+  description: Fast, general-purpose English embeddings (384 dims).
+- name: mpnet
+  hf_model_id: all-mpnet-base-v2
+  description: Higher-quality English embeddings, slower (768 dims).
+- name: multilingual
+  hf_model_id: paraphrase-multilingual-MiniLM-L12-v2
+  description: Multilingual embeddings across 50+ languages (384 dims).
