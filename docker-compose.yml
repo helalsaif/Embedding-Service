@@ -1,1 +1,14 @@
-# placeholder
+services:
+  embedding-service:
+    build: .
+    ports:
+      - "8000:8000"
+    environment:
+      MODELS_CONFIG_PATH: /app/models.yaml
+      HF_HOME: /cache/hf
+    volumes:
+      # Persist downloaded model weights across restarts / rebuilds.
+      - hf-cache:/cache/hf
+
+volumes:
+  hf-cache:

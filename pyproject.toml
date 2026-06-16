@@ -11,7 +11,22 @@ dependencies = [
   "sentence-transformers",
   "pyyaml",
   "cachetools",
+  "torch",
 ]
+
+# Keep the service CPU-only (per service standards): on Linux (the container),
+# resolve torch from PyTorch's CPU wheel index instead of the default CUDA
+# build, which avoids pulling ~3GB of nvidia/CUDA packages. macOS/other
+# platforms keep the default PyPI wheels (already CPU).
+[tool.uv.sources]
+torch = [
+  { index = "pytorch-cpu", marker = "sys_platform == 'linux'" },
+]
+
+[[tool.uv.index]]
+name = "pytorch-cpu"
+url = "https://download.pytorch.org/whl/cpu"
+explicit = true
 
 [dependency-groups]
 dev = [

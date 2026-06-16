@@ -8,7 +8,7 @@ from app.cache.memory import InMemoryCache
 from app.config import settings
 from app.logging_config import REQUEST_LOGGER_NAME
 from app.models.registry import build_registry
-from app.schemas import EmbedRequest, EmbedResponse, ModelInfo
+from app.schemas import EmbedRequest, EmbedResponse, HealthResponse, ModelInfo
 
 router = APIRouter()
 registry = build_registry()
@@ -54,6 +54,12 @@ def embed(payload: EmbedRequest) -> EmbedResponse:
         dims=model.dims,
         cached=cache_hit,
     )
+
+
+@router.get("/health", response_model=HealthResponse)
+def health() -> HealthResponse:
+    # Liveness only: reports readiness without running any inference.
+    return HealthResponse(status="ok", models_loaded=len(registry.list()))
 
 
 @router.get("/models", response_model=list[ModelInfo])

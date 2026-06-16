@@ -17,3 +17,8 @@ class ModelInfo(BaseModel):
     name: str
     dims: int
     description: str
+
+
+class HealthResponse(BaseModel):
+    status: str
+    models_loaded: int
