@@ -28,5 +28,12 @@ class SentenceTransformerModel(EmbeddingModel):
         return self._description
 
     def embed(self, text: str) -> list[float]:
-        vector = self._model.encode(text, convert_to_numpy=True)
+        # Disable tqdm progress output during request handling. Under concurrent
+        # load this avoids progress-bar races that can surface as server errors
+        # and lets perf tests measure model throughput itself.
+        vector = self._model.encode(
+            text,
+            convert_to_numpy=True,
+            show_progress_bar=False,
+        )
         return vector.tolist()

@@ -47,7 +47,9 @@ fi
 
 mkdir -p "$RESULTS_DIR/locust" "$RESULTS_DIR/logs"
 INDEX_FILE="$RESULTS_DIR/run_index.csv"
-echo "run_id,model,cache_mode,users,run_seconds,start_ts,end_ts,locust_prefix,log_file" > "$INDEX_FILE"
+echo "run_id,model,cache_mode,users,run_seconds,warmup_exit_code,measured_exit_code,start_ts,end_ts,locust_prefix,log_file" > "$INDEX_FILE"
+warmup_failures=0
+measured_failures=0
 
 echo "Starting performance sweep against $BASE_URL"
 echo "Models: $MODELS"
@@ -66,9 +68,35 @@ for model in $MODELS; do
       fi
 
       echo "Running $run_id (warmup=${WARMUP_SECONDS}s, measure=${RUN_SECONDS}s)"
+      warmup_exit_code=0
 
       if [[ "$WARMUP_SECONDS" -gt 0 ]]; then
+        echo "Warm-up: $run_id"
+        set +e
         EVAL_MODEL="$model" \
+          EVAL_CACHE_MODE="$cache_mode" \
+          EVAL_TEXT_LENGTH="$TEXT_LENGTH" \
+          EVAL_WARM_POOL_SIZE="$WARM_POOL_SIZE" \
+          EVAL_SEED="$SEED" \
+          uv run locust \
+            -f eval/perf/locustfile.py \
+            --headless \
+            --host "$BASE_URL" \
+            --users "$users" \
+            --spawn-rate "$spawn_rate" \
+            --run-time "${WARMUP_SECONDS}s" \
+            --only-summary
+        warmup_exit_code=$?
+        set -e
+        if [[ "$warmup_exit_code" -ne 0 ]]; then
+          warmup_failures=$((warmup_failures + 1))
+          echo "WARN: warm-up failed for $run_id (exit=$warmup_exit_code), continuing with measured run."
+        fi
+      fi
+
+      start_ts="$(date -u +"%Y-%m-%dT%H:%M:%SZ")"
+      set +e
+      EVAL_MODEL="$model" \
         EVAL_CACHE_MODE="$cache_mode" \
         EVAL_TEXT_LENGTH="$TEXT_LENGTH" \
         EVAL_WARM_POOL_SIZE="$WARM_POOL_SIZE" \
@@ -79,26 +107,15 @@ for model in $MODELS; do
           --host "$BASE_URL" \
           --users "$users" \
           --spawn-rate "$spawn_rate" \
-          --run-time "${WARMUP_SECONDS}s" \
+          --run-time "${RUN_SECONDS}s" \
           --only-summary \
-          > /dev/null 2>&1
+          --csv "$prefix"
+      measured_exit_code=$?
+      set -e
+      if [[ "$measured_exit_code" -ne 0 ]]; then
+        measured_failures=$((measured_failures + 1))
+        echo "WARN: measured run had failures for $run_id (exit=$measured_exit_code), keeping results and continuing."
       fi
-
-      start_ts="$(date -u +"%Y-%m-%dT%H:%M:%SZ")"
-      EVAL_MODEL="$model" \
-      EVAL_CACHE_MODE="$cache_mode" \
-      EVAL_TEXT_LENGTH="$TEXT_LENGTH" \
-      EVAL_WARM_POOL_SIZE="$WARM_POOL_SIZE" \
-      EVAL_SEED="$SEED" \
-      uv run locust \
-        -f eval/perf/locustfile.py \
-        --headless \
-        --host "$BASE_URL" \
-        --users "$users" \
-        --spawn-rate "$spawn_rate" \
-        --run-time "${RUN_SECONDS}s" \
-        --only-summary \
-        --csv "$prefix"
       end_ts="$(date -u +"%Y-%m-%dT%H:%M:%SZ")"
 
       docker compose logs "$SERVICE_NAME" \
@@ -107,9 +124,15 @@ for model in $MODELS; do
         --no-color \
         > "$log_file"
 
-      echo "${run_id},${model},${cache_mode},${users},${RUN_SECONDS},${start_ts},${end_ts},${prefix},${log_file}" >> "$INDEX_FILE"
+      echo "${run_id},${model},${cache_mode},${users},${RUN_SECONDS},${warmup_exit_code},${measured_exit_code},${start_ts},${end_ts},${prefix},${log_file}" >> "$INDEX_FILE"
     done
   done
 done
 
+if [[ "$warmup_failures" -gt 0 ]]; then
+  echo "Completed with $warmup_failures warm-up failure(s)."
+fi
+if [[ "$measured_failures" -gt 0 ]]; then
+  echo "Completed with $measured_failures measured run(s) reporting failures (results retained)."
+fi
 echo "Performance sweep complete. Index written to $INDEX_FILE"

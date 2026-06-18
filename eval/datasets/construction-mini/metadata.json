@@ -1,0 +1,9 @@
+{
+  "name": "construction-mini",
+  "counts": {
+    "corpus": 10,
+    "queries": 6,
+    "qrels": 6
+  },
+  "notes": "Tiny domain-flavored illustrative set with documented binary labeling protocol."
+}

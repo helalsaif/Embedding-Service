@@ -1,0 +1,11 @@
+{
+  "name": "scifact",
+  "source_url": "https://public.ukp.informatik.tu-darmstadt.de/thakur/BEIR/datasets/scifact.zip",
+  "zip_sha256": "536e14446a0ba56ed1398ab1055f39fe852686ecad24a6306c80c490fa8e0165",
+  "counts": {
+    "corpus": 5183,
+    "queries": 300,
+    "qrels": 339
+  },
+  "notes": "SciFact test split from BEIR archive; queries filtered to qrels/test.tsv."
+}

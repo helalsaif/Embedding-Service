@@ -1,0 +1,10 @@
+{"_id": "doc-001", "title": "Concrete Curing", "text": "Concrete should be kept moist for at least 7 days to improve strength gain."}
+{"_id": "doc-002", "title": "Rebar Placement", "text": "Rebar must be tied securely and maintain the specified concrete cover."}
+{"_id": "doc-003", "title": "Site Safety PPE", "text": "Workers on site wear hard hats, high visibility vests, gloves, and protective boots."}
+{"_id": "doc-004", "title": "RFI Workflow", "text": "A request for information is submitted, reviewed by the architect, and answered before field execution."}
+{"_id": "doc-005", "title": "Submittal Review", "text": "Submittals include product data and shop drawings and require approval before procurement."}
+{"_id": "doc-006", "title": "Change Orders", "text": "Change orders document scope, schedule impact, and cost adjustments after approval."}
+{"_id": "doc-007", "title": "Schedule Float", "text": "Float is the amount of time a task can slip without delaying the project completion date."}
+{"_id": "doc-008", "title": "Daily Log", "text": "Daily logs capture manpower, weather, deliveries, and notable events at the jobsite."}
+{"_id": "doc-009", "title": "Punch List", "text": "Punch list items are deficiencies to correct before substantial completion and handover."}
+{"_id": "doc-010", "title": "Permit Inspections", "text": "Inspection milestones must be passed before work can continue to the next phase."}

@@ -50,7 +50,20 @@ def _render_markdown_table(df: pd.DataFrame, columns: list[str]) -> str:
     for col in subset.columns:
         if subset[col].dtype.kind in {"f"}:
             subset[col] = subset[col].map(lambda x: f"{x:.4f}" if pd.notna(x) else "")
-    return subset.to_markdown(index=False)
+    try:
+        return subset.to_markdown(index=False)
+    except ImportError:
+        # Fallback when optional 'tabulate' is unavailable.
+        headers = [str(col) for col in subset.columns]
+        rows = subset.astype("string").fillna("").values.tolist()
+        sep = "| " + " | ".join(["---"] * len(headers)) + " |"
+        out = [
+            "| " + " | ".join(headers) + " |",
+            sep,
+        ]
+        for row in rows:
+            out.append("| " + " | ".join(str(cell) for cell in row) + " |")
+        return "\n".join(out)
 
 
 def _build_comparison_md(
@@ -83,6 +96,31 @@ def _build_comparison_md(
         if col not in perf_highlight.columns:
             perf_highlight[col] = pd.NA
 
+    run_health_cols = [
+        "model",
+        "cache_mode",
+        "users",
+        "measured_exit_code",
+        "failure_rate",
+        "stats_status",
+    ]
+    for col in run_health_cols:
+        if col not in perf_df.columns:
+            perf_df[col] = pd.NA
+
+    run_health = perf_df.copy()
+    if "measured_exit_code" in run_health.columns:
+        measured_nonzero = pd.to_numeric(run_health["measured_exit_code"], errors="coerce").fillna(0) != 0
+    else:
+        measured_nonzero = pd.Series(False, index=run_health.index)
+    if "failure_rate" in run_health.columns:
+        failure_nonzero = pd.to_numeric(run_health["failure_rate"], errors="coerce").fillna(0.0) > 0.0
+    else:
+        failure_nonzero = pd.Series(False, index=run_health.index)
+    run_health = run_health[measured_nonzero | failure_nonzero].sort_values(
+        ["model", "cache_mode", "users"]
+    )
+
     primary_quality = quality_df[quality_df["dataset"] == primary_dataset].copy()
 
     lines = [
@@ -93,6 +131,9 @@ def _build_comparison_md(
         "",
         "## Performance highlights (cold path ceiling proxy)",
         _render_markdown_table(perf_highlight, perf_cols),
+        "",
+        "## Run health (non-zero exits or request failures)",
+        _render_markdown_table(run_health, run_health_cols),
         "",
         "Client-side latency and throughput are measured by Locust. "
         "Server-side `latency_ms` comes from service request logs and captures cache lookup + encode only. "

@@ -37,11 +37,36 @@ def summarize_perf(index_file: Path, output_csv: Path) -> pd.DataFrame:
     for run in runs.to_dict(orient="records"):
         prefix = Path(str(run["locust_prefix"]))
         stats_path = Path(f"{prefix}_stats.csv")
-        locust_row = _locust_embed_row(stats_path)
+        warmup_exit_code = int(run.get("warmup_exit_code", 0))
+        measured_exit_code = int(run.get("measured_exit_code", 0))
+        stats_status = "ok"
+        locust_row: pd.Series | None = None
+        if stats_path.exists():
+            try:
+                locust_row = _locust_embed_row(stats_path)
+            except Exception as exc:
+                stats_status = f"stats_parse_error:{exc.__class__.__name__}"
+        else:
+            stats_status = "stats_missing"
 
-        request_count = _read_metric(locust_row, "Request Count")
-        failure_count = _read_metric(locust_row, "Failure Count")
-        failure_rate = float(failure_count / request_count) if request_count > 0 else float("nan")
+        if locust_row is not None:
+            request_count = _read_metric(locust_row, "Request Count")
+            failure_count = _read_metric(locust_row, "Failure Count")
+            failure_rate = float(failure_count / request_count) if request_count > 0 else float("nan")
+            p50 = _read_metric(locust_row, "50%")
+            p90 = _read_metric(locust_row, "90%")
+            p95 = _read_metric(locust_row, "95%")
+            p99 = _read_metric(locust_row, "99%")
+            rps = _read_metric(locust_row, "Requests/s")
+        else:
+            request_count = float("nan")
+            failure_count = float("nan")
+            failure_rate = float("nan")
+            p50 = float("nan")
+            p90 = float("nan")
+            p95 = float("nan")
+            p99 = float("nan")
+            rps = float("nan")
 
         server_df = parse_request_logs(str(run["log_file"]))
         server_df = server_df[server_df["model_name"] == str(run["model"])]
@@ -54,11 +79,16 @@ def summarize_perf(index_file: Path, output_csv: Path) -> pd.DataFrame:
                 "cache_mode": run["cache_mode"],
                 "users": int(run["users"]),
                 "run_seconds": int(run["run_seconds"]),
-                "client_latency_ms_p50": _read_metric(locust_row, "50%"),
-                "client_latency_ms_p90": _read_metric(locust_row, "90%"),
-                "client_latency_ms_p95": _read_metric(locust_row, "95%"),
-                "client_latency_ms_p99": _read_metric(locust_row, "99%"),
-                "client_rps": _read_metric(locust_row, "Requests/s"),
+                "warmup_exit_code": warmup_exit_code,
+                "measured_exit_code": measured_exit_code,
+                "stats_status": stats_status,
+                "client_request_count": request_count,
+                "client_failure_count": failure_count,
+                "client_latency_ms_p50": p50,
+                "client_latency_ms_p90": p90,
+                "client_latency_ms_p95": p95,
+                "client_latency_ms_p99": p99,
+                "client_rps": rps,
                 "failure_rate": failure_rate,
                 "server_latency_ms_p50": server_stats["server_latency_ms_p50"],
                 "server_latency_ms_p95": server_stats["server_latency_ms_p95"],
