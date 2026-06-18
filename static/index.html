@@ -40,6 +40,24 @@
     select:focus, textarea:focus { border-color: #555; }
     textarea { resize: vertical; min-height: 100px; }
     .field { margin-bottom: 1rem; }
+    .mode-toggle {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.5rem;
+    }
+    .mode-toggle button {
+      margin-top: 0;
+      background: #f3f3f3;
+      color: #333;
+      border: 1px solid #d0d0d0;
+    }
+    .mode-toggle button:hover:not(:disabled) { background: #e8e8e8; }
+    .mode-toggle button.active {
+      background: #1a1a1a;
+      color: #fff;
+      border-color: #1a1a1a;
+    }
+    .hidden { display: none; }
     button {
       margin-top: 0.5rem;
       width: 100%;
@@ -110,13 +128,32 @@
     <h1>Embedding Service</h1>
 
     <div class="field">
+      <label>Mode</label>
+      <div class="mode-toggle">
+        <button type="button" id="mode-embed" class="active">Embed</button>
+        <button type="button" id="mode-compare">Compare</button>
+      </div>
+    </div>
+
+    <div class="field">
       <label for="model">Model</label>
       <select id="model"><option>Loading models...</option></select>
     </div>
 
-    <div class="field">
+    <div class="field" id="embed-field">
       <label for="text">Text</label>
       <textarea id="text" placeholder="Enter text to embed..."></textarea>
+    </div>
+
+    <div id="compare-fields" class="hidden">
+      <div class="field">
+        <label for="text-a">Text A</label>
+        <textarea id="text-a" placeholder="Enter first text..."></textarea>
+      </div>
+      <div class="field">
+        <label for="text-b">Text B</label>
+        <textarea id="text-b" placeholder="Enter second text..."></textarea>
+      </div>
     </div>
 
     <button id="submit" disabled>Embed</button>
@@ -124,28 +161,89 @@
     <div class="error" id="error"></div>
 
     <div class="result" id="result">
-      <div class="result-row">
-        <span class="result-key">Model</span>
-        <span class="result-val" id="res-model"></span>
+      <div id="embed-result">
+        <div class="result-row">
+          <span class="result-key">Model</span>
+          <span class="result-val" id="res-model"></span>
+        </div>
+        <div class="result-row">
+          <span class="result-key">Dimensions</span>
+          <span class="result-val" id="res-dims"></span>
+        </div>
+        <div class="result-row">
+          <span class="result-key">Cached</span>
+          <span id="res-cached"></span>
+        </div>
+        <div class="vector-preview" id="res-vector"></div>
       </div>
-      <div class="result-row">
-        <span class="result-key">Dimensions</span>
-        <span class="result-val" id="res-dims"></span>
+
+      <div id="compare-result" class="hidden">
+        <div class="result-row">
+          <span class="result-key">Model</span>
+          <span class="result-val" id="cmp-model"></span>
+        </div>
+        <div class="result-row">
+          <span class="result-key">Dimensions</span>
+          <span class="result-val" id="cmp-dims"></span>
+        </div>
+        <div class="result-row">
+          <span class="result-key">Cosine Similarity</span>
+          <span class="result-val" id="cmp-similarity"></span>
+        </div>
+        <div class="result-row">
+          <span class="result-key">Cosine Distance</span>
+          <span class="result-val" id="cmp-distance"></span>
+        </div>
+        <div class="result-row">
+          <span class="result-key">Text A Cached</span>
+          <span id="cmp-cached-a"></span>
+        </div>
+        <div class="result-row">
+          <span class="result-key">Text B Cached</span>
+          <span id="cmp-cached-b"></span>
+        </div>
       </div>
-      <div class="result-row">
-        <span class="result-key">Cached</span>
-        <span id="res-cached"></span>
-      </div>
-      <div class="vector-preview" id="res-vector"></div>
     </div>
   </div>
 
   <script>
+    let mode = 'embed';
+
+    const modeEmbedBtn = document.getElementById('mode-embed');
+    const modeCompareBtn = document.getElementById('mode-compare');
     const modelSelect = document.getElementById('model');
-    const textInput   = document.getElementById('text');
-    const submitBtn   = document.getElementById('submit');
-    const errorBox    = document.getElementById('error');
-    const resultBox   = document.getElementById('result');
+    const embedField = document.getElementById('embed-field');
+    const compareFields = document.getElementById('compare-fields');
+    const textInput = document.getElementById('text');
+    const textAInput = document.getElementById('text-a');
+    const textBInput = document.getElementById('text-b');
+    const submitBtn = document.getElementById('submit');
+    const errorBox = document.getElementById('error');
+    const resultBox = document.getElementById('result');
+    const embedResult = document.getElementById('embed-result');
+    const compareResult = document.getElementById('compare-result');
+
+    function setBadge(el, value) {
+      el.className = 'badge ' + (value ? 'badge-yes' : 'badge-no');
+      el.textContent = value ? 'Yes' : 'No';
+    }
+
+    function setMode(nextMode) {
+      mode = nextMode;
+      const embedMode = mode === 'embed';
+
+      modeEmbedBtn.classList.toggle('active', embedMode);
+      modeCompareBtn.classList.toggle('active', !embedMode);
+
+      embedField.classList.toggle('hidden', !embedMode);
+      compareFields.classList.toggle('hidden', embedMode);
+      embedResult.classList.toggle('hidden', !embedMode);
+      compareResult.classList.toggle('hidden', embedMode);
+
+      submitBtn.textContent = embedMode ? 'Embed' : 'Compare';
+      errorBox.classList.remove('visible');
+      resultBox.classList.remove('visible');
+    }
 
     async function loadModels() {
       try {
@@ -161,10 +259,11 @@
       }
     }
 
-    submitBtn.addEventListener('click', async () => {
+    async function runEmbed() {
       const text = textInput.value.trim();
-      if (!text) return;
-
+      if (!text) {
+        return;
+      }
       submitBtn.disabled = true;
       submitBtn.textContent = 'Embedding...';
       errorBox.classList.remove('visible');
@@ -188,9 +287,7 @@
         document.getElementById('res-model').textContent = data.model_name;
         document.getElementById('res-dims').textContent  = data.dims;
 
-        const cachedEl = document.getElementById('res-cached');
-        cachedEl.className = 'badge ' + (data.cached ? 'badge-yes' : 'badge-no');
-        cachedEl.textContent = data.cached ? 'Yes' : 'No';
+        setBadge(document.getElementById('res-cached'), data.cached);
 
         const preview = data.vector.slice(0, 8).map(v => v.toFixed(4)).join(', ');
         document.getElementById('res-vector').textContent =
@@ -204,8 +301,68 @@
         submitBtn.disabled = false;
         submitBtn.textContent = 'Embed';
       }
+    }
+
+    async function runCompare() {
+      const textA = textAInput.value.trim();
+      const textB = textBInput.value.trim();
+      if (!textA || !textB) {
+        return;
+      }
+
+      submitBtn.disabled = true;
+      submitBtn.textContent = 'Comparing...';
+      errorBox.classList.remove('visible');
+      resultBox.classList.remove('visible');
+
+      try {
+        const res = await fetch('/compare', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            text_a: textA,
+            text_b: textB,
+            model_name: modelSelect.value,
+          }),
+        });
+
+        const data = await res.json();
+
+        if (!res.ok) {
+          errorBox.textContent = data.detail ?? `Error ${res.status}`;
+          errorBox.classList.add('visible');
+          return;
+        }
+
+        document.getElementById('cmp-model').textContent = data.model_name;
+        document.getElementById('cmp-dims').textContent = data.dims;
+        document.getElementById('cmp-similarity').textContent = data.cosine_similarity.toFixed(4);
+        document.getElementById('cmp-distance').textContent = data.cosine_distance.toFixed(4);
+        setBadge(document.getElementById('cmp-cached-a'), data.cached_a);
+        setBadge(document.getElementById('cmp-cached-b'), data.cached_b);
+
+        resultBox.classList.add('visible');
+      } catch (e) {
+        errorBox.textContent = 'Request failed. Is the server running?';
+        errorBox.classList.add('visible');
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = 'Compare';
+      }
+    }
+
+    submitBtn.addEventListener('click', () => {
+      if (mode === 'embed') {
+        runEmbed();
+      } else {
+        runCompare();
+      }
     });
 
+    modeEmbedBtn.addEventListener('click', () => setMode('embed'));
+    modeCompareBtn.addEventListener('click', () => setMode('compare'));
+
+    setMode('embed');
     loadModels();
   </script>
 </body>

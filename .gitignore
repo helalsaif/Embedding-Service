@@ -40,6 +40,11 @@ htmlcov/
 # Cursor IDE
 .cursor/
 
+# Evaluation harness generated artifacts
+eval/results/**
+!eval/results/.gitkeep
+eval/datasets/scifact/raw/
+
 # macOS
 .DS_Store
 

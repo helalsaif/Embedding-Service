@@ -32,6 +32,11 @@ explicit = true
 dev = [
   "pytest",
   "httpx",
+  "locust",
+  "matplotlib",
+  "numpy",
+  "pandas",
+  "requests",
 ]
 
 [build-system]
