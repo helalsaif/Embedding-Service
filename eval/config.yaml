@@ -1,0 +1,36 @@
+base_url: "http://localhost:8000"
+models:
+  - "minilm"
+  - "mpnet"
+  - "multilingual"
+
+seed: 20260618
+
+timeouts:
+  connect_seconds: 5
+  read_seconds: 120
+
+perf:
+  concurrency_levels: [1, 2, 4, 8, 16, 32, 64]
+  run_seconds: 60
+  warmup_seconds: 10
+  cache_modes: ["cold", "warm"]
+  text_length: 256
+  warm_pool_size: 64
+  service_name: "embedding-service"
+  results_dir: "eval/results/perf"
+
+quality:
+  datasets: ["scifact", "construction-mini"]
+  primary_dataset: "scifact"
+  k_values: [1, 5, 10]
+  results_dir: "eval/results/quality"
+  vector_cache_dir: "eval/results/vector_cache"
+  include_ndcg_at_10: true
+  enable_plots: false
+
+datasets:
+  root_dir: "eval/datasets"
+  scifact:
+    source_url: "https://public.ukp.informatik.tu-darmstadt.de/thakur/BEIR/datasets/scifact.zip"
+    expected_zip_sha256: ""
