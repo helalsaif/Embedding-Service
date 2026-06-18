@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Embedding Service</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: system-ui, sans-serif;
+      background: #f5f5f5;
+      color: #1a1a1a;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      padding: 2rem 1rem;
+    }
+    .card {
+      background: #fff;
+      border: 1px solid #e0e0e0;
+      border-radius: 8px;
+      padding: 2rem;
+      width: 100%;
+      max-width: 640px;
+      height: fit-content;
+    }
+    h1 { font-size: 1.25rem; font-weight: 600; margin-bottom: 1.5rem; }
+    label { display: block; font-size: 0.85rem; font-weight: 500; margin-bottom: 0.35rem; color: #444; }
+    select, textarea {
+      width: 100%;
+      border: 1px solid #d0d0d0;
+      border-radius: 5px;
+      padding: 0.5rem 0.65rem;
+      font-size: 0.95rem;
+      font-family: inherit;
+      background: #fff;
+      outline: none;
+      transition: border-color 0.15s;
+    }
+    select:focus, textarea:focus { border-color: #555; }
+    textarea { resize: vertical; min-height: 100px; }
+    .field { margin-bottom: 1rem; }
+    button {
+      margin-top: 0.5rem;
+      width: 100%;
+      padding: 0.6rem;
+      background: #1a1a1a;
+      color: #fff;
+      border: none;
+      border-radius: 5px;
+      font-size: 0.95rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background 0.15s;
+    }
+    button:hover:not(:disabled) { background: #333; }
+    button:disabled { background: #999; cursor: not-allowed; }
+    .result {
+      margin-top: 1.5rem;
+      border-top: 1px solid #e8e8e8;
+      padding-top: 1.25rem;
+      display: none;
+    }
+    .result.visible { display: block; }
+    .result-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0.35rem 0;
+      border-bottom: 1px solid #f0f0f0;
+      font-size: 0.9rem;
+    }
+    .result-row:last-child { border-bottom: none; }
+    .result-key { color: #666; }
+    .result-val { font-weight: 500; font-family: monospace; font-size: 0.85rem; }
+    .badge {
+      display: inline-block;
+      padding: 0.15rem 0.5rem;
+      border-radius: 3px;
+      font-size: 0.8rem;
+      font-weight: 600;
+    }
+    .badge-yes { background: #e6f4ea; color: #1a7a3a; }
+    .badge-no  { background: #f4f4f4; color: #666; }
+    .vector-preview {
+      font-family: monospace;
+      font-size: 0.78rem;
+      color: #555;
+      margin-top: 0.5rem;
+      word-break: break-all;
+      background: #f8f8f8;
+      border-radius: 4px;
+      padding: 0.5rem 0.65rem;
+    }
+    .error {
+      margin-top: 1rem;
+      padding: 0.6rem 0.75rem;
+      background: #fff0f0;
+      border: 1px solid #fcc;
+      border-radius: 5px;
+      font-size: 0.88rem;
+      color: #c00;
+      display: none;
+    }
+    .error.visible { display: block; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>Embedding Service</h1>
+
+    <div class="field">
+      <label for="model">Model</label>
+      <select id="model"><option>Loading models...</option></select>
+    </div>
+
+    <div class="field">
+      <label for="text">Text</label>
+      <textarea id="text" placeholder="Enter text to embed..."></textarea>
+    </div>
+
+    <button id="submit" disabled>Embed</button>
+
+    <div class="error" id="error"></div>
+
+    <div class="result" id="result">
+      <div class="result-row">
+        <span class="result-key">Model</span>
+        <span class="result-val" id="res-model"></span>
+      </div>
+      <div class="result-row">
+        <span class="result-key">Dimensions</span>
+        <span class="result-val" id="res-dims"></span>
+      </div>
+      <div class="result-row">
+        <span class="result-key">Cached</span>
+        <span id="res-cached"></span>
+      </div>
+      <div class="vector-preview" id="res-vector"></div>
+    </div>
+  </div>
+
+  <script>
+    const modelSelect = document.getElementById('model');
+    const textInput   = document.getElementById('text');
+    const submitBtn   = document.getElementById('submit');
+    const errorBox    = document.getElementById('error');
+    const resultBox   = document.getElementById('result');
+
+    async function loadModels() {
+      try {
+        const res = await fetch('/models');
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const models = await res.json();
+        modelSelect.innerHTML = models
+          .map(m => `<option value="${m.name}">${m.name} (${m.dims}d)</option>`)
+          .join('');
+        submitBtn.disabled = false;
+      } catch (e) {
+        modelSelect.innerHTML = '<option>Failed to load models</option>';
+      }
+    }
+
+    submitBtn.addEventListener('click', async () => {
+      const text = textInput.value.trim();
+      if (!text) return;
+
+      submitBtn.disabled = true;
+      submitBtn.textContent = 'Embedding...';
+      errorBox.classList.remove('visible');
+      resultBox.classList.remove('visible');
+
+      try {
+        const res = await fetch('/embed', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ text, model_name: modelSelect.value }),
+        });
+
+        const data = await res.json();
+
+        if (!res.ok) {
+          errorBox.textContent = data.detail ?? `Error ${res.status}`;
+          errorBox.classList.add('visible');
+          return;
+        }
+
+        document.getElementById('res-model').textContent = data.model_name;
+        document.getElementById('res-dims').textContent  = data.dims;
+
+        const cachedEl = document.getElementById('res-cached');
+        cachedEl.className = 'badge ' + (data.cached ? 'badge-yes' : 'badge-no');
+        cachedEl.textContent = data.cached ? 'Yes' : 'No';
+
+        const preview = data.vector.slice(0, 8).map(v => v.toFixed(4)).join(', ');
+        document.getElementById('res-vector').textContent =
+          `[${preview}, ... +${data.dims - 8} more]`;
+
+        resultBox.classList.add('visible');
+      } catch (e) {
+        errorBox.textContent = 'Request failed. Is the server running?';
+        errorBox.classList.add('visible');
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = 'Embed';
+      }
+    });
+
+    loadModels();
+  </script>
+</body>
+</html>

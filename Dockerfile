@@ -18,6 +18,7 @@ RUN uv sync --no-dev --no-install-project
 
 # Application layer: changes here reuse the cached dependency layer above.
 COPY app ./app
+COPY static ./static
 COPY models.yaml ./
 RUN uv sync --no-dev
 
