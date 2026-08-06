@@ -6,7 +6,7 @@ import hashlib
 import json
 import os
 from pathlib import Path
-from typing import Any
+from typing import Any, Mapping
 
 import numpy as np
 import pandas as pd
@@ -15,6 +15,18 @@ from eval.common.client import EmbeddingClient
 from eval.common.config import load_config
 from eval.common.seeds import set_all_seeds
 from eval.quality.metrics import ndcg_at_k, recall_at_k
+
+# Corpus text composition protocol. BEIR and MTEB embed corpus documents as
+# (title + " " + text).strip(); published SciFact numbers assume this. The tag
+# is part of the vector-cache key so changing the composition can never
+# silently reuse vectors produced under an older protocol.
+TEXT_PROTOCOL = "title-sp-text-v1"
+
+
+def compose_corpus_text(row: Mapping[str, Any]) -> str:
+    title = str(row.get("title", "") or "").strip()
+    text = str(row.get("text", "") or "")
+    return f"{title} {text}".strip()
 
 
 def dataset_checksum(dataset_dir: Path) -> str:
@@ -56,7 +68,7 @@ def load_dataset(dataset_dir: Path) -> tuple[list[str], list[str], list[str], li
     qrels = load_qrels(dataset_dir / "qrels.tsv")
 
     corpus_ids = [str(row["_id"]) for row in corpus_rows]
-    corpus_texts = [str(row.get("text", "")) for row in corpus_rows]
+    corpus_texts = [compose_corpus_text(row) for row in corpus_rows]
     query_ids = [str(row["_id"]) for row in query_rows]
     query_texts = [str(row.get("text", "")) for row in query_rows]
     return corpus_ids, corpus_texts, query_ids, query_texts, qrels
@@ -65,7 +77,7 @@ def load_dataset(dataset_dir: Path) -> tuple[list[str], list[str], list[str], li
 def _cache_path(cache_dir: Path, dataset_name: str, dataset_sha: str, model: str, split: str) -> Path:
     safe_dataset = dataset_name.replace("/", "_")
     safe_model = model.replace("/", "_")
-    return cache_dir / f"{safe_dataset}_{dataset_sha[:12]}_{safe_model}_{split}.npz"
+    return cache_dir / f"{safe_dataset}_{dataset_sha[:12]}_{TEXT_PROTOCOL}_{safe_model}_{split}.npz"
 
 
 def embed_texts_with_cache(
@@ -213,6 +225,7 @@ def run_quality(config_path: Path, output_csv: Path, plots: bool = False) -> pd.
                 row: dict[str, Any] = {
                     "dataset": dataset_name,
                     "dataset_sha256": ds_sha,
+                    "text_protocol": TEXT_PROTOCOL,
                     "model": model_name,
                     "dims": dims_corpus,
                     "queries": len(query_ids),

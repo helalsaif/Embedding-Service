@@ -174,6 +174,7 @@ def build_construction_dataset(datasets_root: Path) -> dict[str, Any]:
         "2) Assigned one primary relevant passage per query from the mini corpus.\n"
         "3) Marked relevance as binary (1 = relevant) for transparency and repeatability.\n"
         "4) Dataset is illustrative only and not used as the primary thesis benchmark.\n"
+        "5) Documents are embedded as (title + ' ' + text).strip(), matching the BEIR/MTEB corpus convention.\n"
     )
     (out_dir / "README.md").write_text(protocol, encoding="utf-8")
 
