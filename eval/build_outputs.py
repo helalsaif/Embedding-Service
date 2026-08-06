@@ -10,9 +10,11 @@ from pathlib import Path
 from typing import Any
 
 import pandas as pd
+import yaml
 
 from eval.common.client import EmbeddingClient
 from eval.common.config import load_config
+from eval.quality.build_dataset import sha256_of_file
 
 
 def _pkg_version(import_name: str) -> str:
@@ -66,10 +68,91 @@ def _render_markdown_table(df: pd.DataFrame, columns: list[str]) -> str:
         return "\n".join(out)
 
 
+def _load_baselines(path: Path) -> pd.DataFrame:
+    """Flatten eval/baselines.yaml into one row per (model, dataset, metric, source)."""
+    if not path.exists():
+        return pd.DataFrame()
+    payload = yaml.safe_load(path.read_text(encoding="utf-8")) or {}
+    rows: list[dict[str, Any]] = []
+    for entry in payload.get("baselines", []):
+        source = entry.get("source", {})
+        rows.append(
+            {
+                "model": str(entry["model"]),
+                "dataset": str(entry["dataset"]),
+                "metric": str(entry["metric"]),
+                "published": float(entry["value"]),
+                "source_name": str(source.get("name", "unknown")),
+                "table_ref": str(source.get("table_ref", "")),
+                "citation": str(source.get("citation", "")),
+                "url": str(source.get("url", "")),
+                "retrieved": str(source.get("retrieved", "")),
+            }
+        )
+    return pd.DataFrame(rows)
+
+
+def _build_published_section(
+    quality_df: pd.DataFrame,
+    baselines_df: pd.DataFrame,
+    primary_dataset: str,
+) -> list[str]:
+    header = "## Measured vs published (SciFact benchmark)"
+    if baselines_df.empty or quality_df.empty or "nDCG@10" not in quality_df.columns:
+        return [header, "_No baselines or quality results available._", ""]
+
+    published = baselines_df[
+        (baselines_df["dataset"] == primary_dataset) & (baselines_df["metric"] == "nDCG@10")
+    ]
+    measured = quality_df[quality_df["dataset"] == primary_dataset][["model", "nDCG@10"]].rename(
+        columns={"nDCG@10": "measured"}
+    )
+    merged = published.merge(measured, on="model", how="left")
+    if merged.empty:
+        return [header, "_No baselines match the primary dataset._", ""]
+    merged["delta"] = merged["measured"] - merged["published"]
+    merged = merged.rename(columns={"source_name": "source"}).sort_values(["model", "source"])
+
+    citation_lines: list[str] = []
+    cited = merged[["citation", "url"]].drop_duplicates()
+    for _, row in cited.iterrows():
+        if not row["citation"]:
+            continue
+        line = f"- {row['citation']}"
+        if row["url"]:
+            line += f" {row['url']}"
+        citation_lines.append(line)
+    if citation_lines:
+        citation_lines = ["Sources:", *citation_lines, ""]
+
+    methodology = (
+        "Methodology: corpus documents are embedded as `(title + \" \" + text).strip()` per the "
+        "BEIR/MTEB convention, retrieved by cosine similarity, and scored with metrics "
+        "cross-validated against pytrec_eval (see `quality/validation_report.json`). "
+        "Published values come from the cited sources at the recorded retrieval dates and were "
+        "produced by the reference implementations, so small deltas (typically < ±0.02 nDCG) from "
+        "library-version and tie-breaking differences are expected. "
+        "Recall@k is reported for internal comparison only and is not benchmarked against the "
+        "literature because recall definitions (capped vs uncapped) vary across sources."
+    )
+    return [
+        header,
+        _render_markdown_table(
+            merged,
+            ["model", "metric", "measured", "published", "delta", "source", "table_ref", "retrieved"],
+        ),
+        "",
+        *citation_lines,
+        methodology,
+        "",
+    ]
+
+
 def _build_comparison_md(
     perf_df: pd.DataFrame,
     quality_df: pd.DataFrame,
     primary_dataset: str,
+    baselines_df: pd.DataFrame,
 ) -> str:
     quality_cols = ["dataset", "model", "dims", "recall@1", "recall@5", "recall@10", "nDCG@10"]
     for col in quality_cols:
@@ -129,6 +212,7 @@ def _build_comparison_md(
         "## Quality (primary dataset)",
         _render_markdown_table(primary_quality, quality_cols),
         "",
+        *_build_published_section(quality_df, baselines_df, primary_dataset),
         "## Performance highlights (cold path ceiling proxy)",
         _render_markdown_table(perf_highlight, perf_cols),
         "",
@@ -150,10 +234,12 @@ def build_outputs(
     quality_csv: Path,
     comparison_md: Path,
     manifest_json: Path,
+    baselines_yaml: Path,
 ) -> None:
     config = load_config(config_path)
     perf_df = pd.read_csv(perf_csv) if perf_csv.exists() else pd.DataFrame()
     quality_df = pd.read_csv(quality_csv) if quality_csv.exists() else pd.DataFrame()
+    baselines_df = _load_baselines(baselines_yaml)
 
     base_url = os.getenv("EVAL_BASE_URL", str(config.get("base_url", "http://localhost:8000")))
     timeout_cfg = config["timeouts"]
@@ -173,6 +259,7 @@ def build_outputs(
             perf_df=perf_df,
             quality_df=quality_df,
             primary_dataset=str(config["quality"]["primary_dataset"]),
+            baselines_df=baselines_df,
         ),
         encoding="utf-8",
     )
@@ -190,10 +277,19 @@ def build_outputs(
                 }
             )
 
+    text_protocol = "unknown"
+    if not quality_df.empty and "text_protocol" in quality_df.columns:
+        text_protocol = str(quality_df["text_protocol"].iloc[0])
+
     service_name = str(config["perf"]["service_name"])
     manifest = {
         "timestamp_utc": datetime.now(timezone.utc).isoformat(),
         "base_url": base_url,
+        "text_protocol": text_protocol,
+        "baselines_file": {
+            "path": str(baselines_yaml),
+            "sha256": sha256_of_file(baselines_yaml) if baselines_yaml.exists() else "missing",
+        },
         "models": [{"name": m.name, "dims": m.dims, "description": m.description} for m in models],
         "config": {
             "k_values": config["quality"]["k_values"],
@@ -229,6 +325,7 @@ def main() -> None:
     parser.add_argument("--quality-csv", default="eval/results/quality/quality_summary.csv", type=Path)
     parser.add_argument("--comparison-md", default="eval/results/comparison.md", type=Path)
     parser.add_argument("--manifest-json", default="eval/results/run_manifest.json", type=Path)
+    parser.add_argument("--baselines", default="eval/baselines.yaml", type=Path)
     args = parser.parse_args()
 
     build_outputs(
@@ -237,6 +334,7 @@ def main() -> None:
         quality_csv=args.quality_csv,
         comparison_md=args.comparison_md,
         manifest_json=args.manifest_json,
+        baselines_yaml=args.baselines,
     )
 
 

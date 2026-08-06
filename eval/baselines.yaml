@@ -1,0 +1,74 @@
+# Published retrieval scores for the exact sentence-transformers checkpoints
+# served by this service. Values are transcribed manually from the cited
+# sources — never from memory; each entry records its URL and retrieval date.
+#
+# Paper-only baselines: all values come from Muennighoff et al. (2023),
+# "MTEB: Massive Text Embedding Benchmark", EACL, Table 11 ("All English
+# results"; SciFact row, main metric nDCG@10, reported x100 in the paper).
+# Table 10 of the same paper maps the column labels to the exact HF
+# checkpoints served here (MiniLM-L6 -> all-MiniLM-L6-v2, MPNet ->
+# all-mpnet-base-v2, MiniLM-L12-multilingual ->
+# paraphrase-multilingual-MiniLM-L12-v2).
+#
+# The BEIR paper (Thakur et al., 2021) is deliberately NOT cited: its tables
+# evaluate different checkpoints (e.g. msmarco-distilbert variants), so no
+# apples-to-apples value exists there for these models.
+#
+# Only nDCG@10 is benchmarked against the literature. Recall@k is deliberately
+# excluded: recall definitions vary across sources (capped vs uncapped).
+schema_version: 1
+baselines:
+  - model: minilm
+    hf_model_id: sentence-transformers/all-MiniLM-L6-v2
+    dataset: scifact
+    split: test
+    metric: nDCG@10
+    value: 0.6451
+    source:
+      type: paper
+      name: MTEB paper (EACL 2023)
+      table_ref: "Table 11 (All English results), SciFact row, MiniLM-L6 column"
+      url: https://aclanthology.org/2023.eacl-main.148/
+      citation: "Muennighoff, N., Tazi, N., Magne, L., Reimers, N. (2023). MTEB: Massive Text Embedding Benchmark. Proceedings of EACL 2023, pp. 2014-2037. Table 11."
+      retrieved: "2026-07-19"
+    protocol_notes: >-
+      Paper reports 64.51 (nDCG@10 x100) on SciFact test split; checkpoint
+      identity confirmed via Table 10 model-link mapping (MiniLM-L6 ->
+      sentence-transformers/all-MiniLM-L6-v2).
+
+  - model: mpnet
+    hf_model_id: sentence-transformers/all-mpnet-base-v2
+    dataset: scifact
+    split: test
+    metric: nDCG@10
+    value: 0.6557
+    source:
+      type: paper
+      name: MTEB paper (EACL 2023)
+      table_ref: "Table 11 (All English results), SciFact row, MPNet column"
+      url: https://aclanthology.org/2023.eacl-main.148/
+      citation: "Muennighoff, N., Tazi, N., Magne, L., Reimers, N. (2023). MTEB: Massive Text Embedding Benchmark. Proceedings of EACL 2023, pp. 2014-2037. Table 11."
+      retrieved: "2026-07-19"
+    protocol_notes: >-
+      Paper reports 65.57 (nDCG@10 x100) on SciFact test split; checkpoint
+      identity confirmed via Table 10 model-link mapping (MPNet ->
+      sentence-transformers/all-mpnet-base-v2).
+
+  - model: multilingual
+    hf_model_id: sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2
+    dataset: scifact
+    split: test
+    metric: nDCG@10
+    value: 0.4837
+    source:
+      type: paper
+      name: MTEB paper (EACL 2023)
+      table_ref: "Table 11 (All English results), SciFact row, MiniLM-L12-multilingual column"
+      url: https://aclanthology.org/2023.eacl-main.148/
+      citation: "Muennighoff, N., Tazi, N., Magne, L., Reimers, N. (2023). MTEB: Massive Text Embedding Benchmark. Proceedings of EACL 2023, pp. 2014-2037. Table 11."
+      retrieved: "2026-07-19"
+    protocol_notes: >-
+      Paper reports 48.37 (nDCG@10 x100) on SciFact test split; checkpoint
+      identity confirmed via Table 10 model-link mapping
+      (MiniLM-L12-multilingual ->
+      sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2).

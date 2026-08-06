@@ -80,7 +80,8 @@ EVAL_BASE_URL="$BASE_URL" uv run python eval/build_outputs.py \
   --perf-csv "$PERF_RESULTS_DIR/perf_summary.csv" \
   --quality-csv "$QUALITY_RESULTS_DIR/quality_summary.csv" \
   --comparison-md "eval/results/comparison.md" \
-  --manifest-json "eval/results/run_manifest.json"
+  --manifest-json "eval/results/run_manifest.json" \
+  --baselines "eval/baselines.yaml"
 
 echo "Done."
 echo "Perf summary: $PERF_RESULTS_DIR/perf_summary.csv"
