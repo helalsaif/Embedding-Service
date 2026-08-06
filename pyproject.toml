@@ -38,6 +38,12 @@ dev = [
   "pandas",
   "requests",
 ]
+# Validation of the eval harness against the official TREC scorer (pytrec_eval).
+# Kept out of `dev` so the default environment stays light; install with
+# `uv sync --group eval-validate`.
+eval-validate = [
+  "pytrec-eval-terrier",
+]
 
 [build-system]
 requires = ["hatchling"]
