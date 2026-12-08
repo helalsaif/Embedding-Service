@@ -44,6 +44,7 @@ htmlcov/
 eval/results/**
 !eval/results/.gitkeep
 eval/datasets/scifact/raw/
+eval/datasets/construction/raw/
 
 # macOS
 .DS_Store

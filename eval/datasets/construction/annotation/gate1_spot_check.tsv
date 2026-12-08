@@ -1,0 +1,431 @@
+doc_id	source	title	text	url	license	decision	note
+ufgs-master-2026-05-08-39-55-00-20-01-p014	Unified Facilities Guide Specifications Master (May 2026)	UFGS 08 39 55.00 20 NAVY STANDARD EARTH-COVERED MAGAZINE DOORS	"The Lightning Protection System (LPS) consists of a complete grounding system which electrically bonds all steel doors, frames, and components to the magazine's reinforcing cage in order to maintain equipotential. Provide a grounding reel at top of the door with a grounding path in the door to all components. Provide local bonding with a dedicated path tied to the facility grounding systems to maintain equipotential. All structural and miscellaneous items embedded in the concrete must be electrically bonded to the reinforcing cage by wire ties.
+
+Provide conduit, wire, flexible cables, boxes, devices, and accessories[, and install trolley duct,] under Section 26 20 00 INTERIOR DISTRIBUTION SYSTEM. If permanent electrical power is not available when door installation is complete, provide temporary power in accordance with distribution system requirements in Section 26 20 00 INTERIOR DISTRIBUTION SYSTEM, for testing and adjusting the doors.
+
+Submit the door manufacturer's Electrical Package including complete schematic wiring diagram, field wiring diagram, and a complete physical location drawing showing the location of controls with the runs of conduit, size of conduit, number and size of wires in each conduit, location of junction boxes, and full details of control mountings.
+
+It is the door manufacturer's responsibility to provide the proper electrical equipment and controls built in accordance with the latest NEMA ICS 1 , NEMA ICS 2 , and NEMA ICS 6 standards. Provide all equipment and controls, and circuits that conform to NFPA 70 . Provide automatic control devices necessary for motor operation of the door, including push button stations, limit switches, variable frequency drive with UL 489 MCCB motor circuit protection, control circuit transformers, relays, timing devices, warning devices, and draped or festooned cable system with extra flexible Type SD cable.
+
+Coordinate with the Contracting Officer for the size and locations of balanced magnetic switches and motion sensors, and routing of all IDS conduit. Balanced magnetic switches, motion sensors, and conductors will be installed and connected to the Intrusion Detection System (IDS) by the Government. Pathway, conduit, and junction boxes will be provided by the contractor."	https://legacy.wbdg.org/FFC/DOD/UFGS/UFGS_M.zip	U.S. Government work; public domain under 17 U.S.C. § 105		
+code-accord-v1-csv-all-semi-filtered-sentences-text-approved-do-19-p014	CODE-ACCORD English regulations sentence extracts v1.0.0	CODE-ACCORD English Regulations — CSV-All-Semi-Filtered-Sentences-Text-Approved_Document_S-Content.txt	"Where the cost of installing at least one electric vehicle charge point and cable routes for at least one in every five remaining parking spaces is not more than 7 of the total cost of the major renovation, the requirements apply, as described in paragraphs 4.1 and 4.2. b.
+
+Where the cost of installing electric vehicle charge points and cable routes is more than 7 of the total cost of the major renovation, requirement S4 and regulation 44H can be met by installing only cable routes in a minimum of one in five parking spaces.
+
+c. Where the cost of installing only cable routes is more than 7 of the total cost of the major renovation, there is no requirement to install either electric vehicle charge points or cable routes.
+
+The methodology for determining costs should be consistent between all elements of the calculation to allow a fair comparison between the cost of the major renovation and the cost of electric vehicle charge point infrastructure.
+
+4.5 Where one or more parking spaces are within a covered car park, the requirement to install electric vehicle charge points should be met by installing charge points in parking spaces that are not within a covered car park.
+
+Cable routes must still be provided for a minimum of one in five parking spaces.
+
+Cable routes must still be provided for a minimum of one in five parking spaces.
+
+(2) The requirements of paragraph S6 of Schedule 1 apply if, upon completion, such a mixeduse building will have at least one parking space situated within the site boundary of the building."	https://zenodo.org/api/records/10210022/files/Accord-Project%2FCODE-ACCORD-v1.0.0.zip/content	Creative Commons Attribution 4.0 International (CC BY 4.0)		
+osha-1926-2025-1926-1431-01-p009	OSHA 29 CFR Part 1926 (2025 annual edition)	§ 1926.1431 Hoisting personnel.	"(ii) Not stand, sit on, or work from the top or intermediate rail or toeboard, or use any other means/device to raise their working height.
+
+(iii) Not pull the platform out of plumb in relation to the hoisting equipment.
+
+(3) Before employees exit or enter a hoisted personnel platform that is not landed, the platform must be secured to the structure where the work is to be performed, unless the employer can demonstrate that securing to the structure would create a greater hazard.
+
+(4) If the platform is tied to the structure, the operator must not move the platform until the operator receives confirmation that it is freely suspended.
+
+(5) Tag lines must be used when necessary to control the platform.
+
+(6) Platforms without controls. Where the platform is not equipped with controls, the equipment operator must remain at the equipment controls, on site, and in view of the equipment, at all times while the platform is occupied.
+
+(7) Platforms with controls. Where the platform is equipped with controls, all of the following must be met at all times while the platform is occupied:
+
+(i) The occupant using the controls in the platform must be a qualified person with respect to their use, including the safe limitations of the equipment and hazards associated with its operation.
+
+(ii) The equipment operator must be at a set of equipment controls that include boom and swing functions of the equipment, and must be on site and in view of the equipment.
+
+(iii) The platform operating manual must be in the platform or on the equipment.
+
+(8) Environmental conditions —(i) Wind. When wind speed (sustained or gusts) exceeds 20 mph at the personnel platform, a qualified person must determine if, in light of the wind conditions, it is not safe to lift personnel. If it is not, the lifting operation must not begin (or, if already in progress, must be terminated)."	https://www.govinfo.gov/content/pkg/CFR-2025-title29-vol8/xml/CFR-2025-title29-vol8.xml	U.S. Government work; public domain under 17 U.S.C. § 105		
+code-accord-v1-csv-all-semi-filtered-sentences-text-approved-do-05-p012	CODE-ACCORD English regulations sentence extracts v1.0.0	CODE-ACCORD English Regulations — CSV-All-Semi-Filtered-Sentences-Text-Approved_Document_B_vol_1-Content.txt	"Security mechanism overrides for electrically powered locks should be a Type A call point, as described in BS 72734.
+
+The call point should be positioned on the side approached by people escaping.
+
+If the door provides escape in either direction, a call point should be installed on both sides of the door.
+
+3.93 Guidance on door closing and hold open devices for fire doorsets is set out in Appendix C.Direction of opening.
+
+3.94 The door of any doorway or exit should be hung to open in the direction of escape whenever reasonably practicable.
+
+It should always be hung to open in the direction of escape if more than 60 people might be expected to use it during a fire.
+
+Amount of opening and effect on associated escape routes3.95 All doors on escape routes should be hung to meet both of the following conditions.
+
+3.96 Any door opening towards a corridor or a stair should be recessed to prevent its swing encroaching on the effective width.
+
+Be enclosed with fire resisting construction (minimum REI 30) when in a position that might prejudice the means of escape.
+
+3.101 In buildings designed for phased evacuation or progressive horizontal evacuation, if the lift well is not within the enclosures of a protected stairway, its entrance should be separated at every storey by a protected lobby (minimum REI 30).
+
+3.102 In basements and enclosed car parks, the lift should be within the enclosure of a protected stairway.
+
+Otherwise, the lift should be approached only via a protected lobby or protected corridor (minimum REI 30).
+
+then the lift should be separated from the high fire risk area(s) by a protected lobby or protected corridor (minimum REI 30).
+
+3.105 Lift machine rooms should be sited over the lift well where possible.
+
+3.106 People should be able to rapidly leave the area around the building.
+
+Direct access to a street, passageway, walkway or open space should be available.
+
+Where the route to a final exit does not include stairs, a level threshold and, where necessary, a ramp should be provided."	https://zenodo.org/api/records/10210022/files/Accord-Project%2FCODE-ACCORD-v1.0.0.zip/content	Creative Commons Attribution 4.0 International (CC BY 4.0)		
+osha-1926-2025-1926-57-01-p007	OSHA 29 CFR Part 1926 (2025 annual edition)	§ 1926.57 Ventilation.	"(8) Scope. This paragraph applies to all operations where an abrasive is forcibly applied to a surface by pneumatic or hydraulic pressure, or by centrifugal force. It does not apply to steam blasting, or steam cleaning, or hydraulic cleaning methods where work is done without the aid of abrasives.
+
+(g) Grinding, polishing, and buffing operations. (1) Definitions applicable to this paragraph—
+
+(i) Abrasive cutting-off wheels. Organic-bonded wheels, the thickness of which is not more than one forty-eighth of their diameter for those up to, and including, 20 inches (50.8 cm) in diameter, and not more than one-sixtieth of their diameter for those larger than 20 inches (50.8 cm) in diameter, used for a multitude of operations variously known as cutting, cutting off, grooving, slotting, coping, and jointing, and the like. The wheels may be “solid” consisting of organic-bonded abrasive material throughout, “steel centered” consisting of a steel disc with a rim of organic-bonded material moulded around the periphery, or of the “inserted tooth” type consisting of a steel disc with organic-bonded abrasive teeth or inserts mechanically secured around the periphery.
+
+(ii) Belts. All power-driven, flexible, coated bands used for grinding, polishing, or buffing purposes.
+
+(iii) Branch pipe. The part of an exhaust system piping that is connected directly to the hood or enclosure.
+
+(iv) Cradle. A movable fixture, upon which the part to be ground or polished is placed.
+
+(v) Disc wheels. All power-driven rotatable discs faced with abrasive materials, artificial or natural, and used for grinding or polishing on the side of the assembled disc.
+
+(vi) Entry loss. The loss in static pressure caused by air flowing into a duct or hood. It is usually expressed in inches of water gauge."	https://www.govinfo.gov/content/pkg/CFR-2025-title29-vol8/xml/CFR-2025-title29-vol8.xml	U.S. Government work; public domain under 17 U.S.C. § 105		
+fdot-2018-07-713-7-01-p001	FDOT Standard Specifications for Road and Bridge Construction (July 2018)	FDOT 713-7 Observation Period.	Longitudinal pavement marking s are subject to a 180 day observation period under normal traffic. The observation period shall begin with the satisfactory completion and acceptance of the work. The longitudinal pavement markings shall show no signs of failure due to blistering, excessive cracking, chipping, discoloration, poor adhesion to the pavement, loss of retroreflectivity or vehicular damage. The retroreflectivity shall meet the initial requirements of 713-4.3. The Department reserves the right to check the retroreflectivity any time prior to the end of the observation period. Replace, at no additional expense to the Department, any longitudinal pavement markings that do not perform satisfactorily under traffic during the 180 day observation period.	https://www.fdot.gov/docs/default-source/programmanagement/Implemented/SpecBooks/July2018/Files/718eBook.pdf	Florida public record; public domain under Fla. Const. art. I § 24 and Microdecisions, Inc. v. Skinner		
+osha-1926-2025-1926-502-01-p011	OSHA 29 CFR Part 1926 (2025 annual edition)	§ 1926.502 Fall protection systems criteria and practices.	"(iv) When the path to a point of access is not in use, a rope, wire, chain, or other barricade, equivalent in strength and height to the warning line, shall be placed across the path at the point where the path intersects the warning line erected around the work area, or the path shall be offset such that a person cannot walk directly into the work area.
+
+(2) Warning lines shall consist of ropes, wires, or chains, and supporting stanchions erected as follows:
+
+(i) The rope, wire, or chain shall be flagged at not more than 6-foot (1.8 m) intervals with high-visibility material;
+
+(ii) The rope, wire, or chain shall be rigged and supported in such a way that its lowest point (including sag) is no less than 34 inches (.9 m) from the walking/working surface and its highest point is no more than 39 inches (1.0 m) from the walking/working surface;
+
+(iii) After being erected, with the rope, wire, or chain attached, stanchions shall be capable of resisting, without tipping over, a force of at least 16 pounds (71 N) applied horizontally against the stanchion, 30 inches (.8 m) above the walking/working surface, perpendicular to the warning line, and in the direction of the floor, roof, or platform edge;
+
+(iv) The rope, wire, or chain shall have a minimum tensile strength of 500 pounds (2.22 kN), and after being attached to the stanchions, shall be capable of supporting, without breaking, the loads applied to the stanchions as prescribed in paragraph (f)(2)(iii) of this section; and
+
+(v) The line shall be attached at each stanchion in such a way that pulling on one section of the line between stanchions will not result in slack being taken up in adjacent sections before the stanchion tips over."	https://www.govinfo.gov/content/pkg/CFR-2025-title29-vol8/xml/CFR-2025-title29-vol8.xml	U.S. Government work; public domain under 17 U.S.C. § 105		
+osha-1926-2025-1926-57-01-p012	OSHA 29 CFR Part 1926 (2025 annual edition)	§ 1926.57 Ventilation.	"(vi) Cradle grinding and polishing operations shall be performed within a partial enclosure similar to figure D-57.5. The operator shall be positioned outside the working face of the opening of the enclosure. The face opening of the enclosure should not be any greater in area than that actually required for the performance of the operation and the average air velocity into the working face of the enclosure shall not be less than 150 feet per minute.
+
+(vii) Hoods for horizontal single-spindle disc grinders shall be constructed to conform as closely as possible to the hood shown in figure D-57.6. It is essential that there be a space between the back of the wheel and the hood, and a space around the periphery of the wheel of at least 1 inch (2.54 cm) in order to permit the suction to act around the wheel periphery. The opening on the side of the disc shall be no larger than is required for the grinding operation, but must never be less than twice the area of the branch outlet.
+
+(viii) Horizontal double-spindle disc grinders shall have a hood encircling the wheels and grinding chamber similar to that illustrated in figure D-57.7. The openings for passing the work into the grinding chamber should be kept as small as possible, but must never be less than twice the area of the branch outlets.
+
+(ix) Vertical-spindle disc grinders shall be encircled with a hood so constructed that the heavy dust is drawn off a surface of the disc and the lighter dust exhausted through a continuous slot at the top of the hood as shown in figure D-57.1.
+
+(x) Grinding and polishing belt hoods shall be constructed as close to the operation as possible. The hood should extend almost to the belt, and 1-inch (2.54 cm) wide openings should be provided on either side. Figure D-57.8 shows a typical hood for a belt operation.
+
+Baffle to reduce front opening as much as possible"	https://www.govinfo.gov/content/pkg/CFR-2025-title29-vol8/xml/CFR-2025-title29-vol8.xml	U.S. Government work; public domain under 17 U.S.C. § 105		
+osha-1926-2025-1926-60-01-p012	OSHA 29 CFR Part 1926 (2025 annual edition)	§ 1926.60 Methylenedianiline.	"(k) Hygiene facilities and practices —(1) General. (i) The employer shall provide decontamination areas for employees required to work in regulated areas or required by paragraph (j)(1) of this section to wear protective clothing. Exception: In lieu of the decontamination area requirement specified in paragraph (k)(1)(i) of this section, the employer may permit employees engaged in small scale, short duration operations, to clean their protective clothing or dispose of the protective clothing before such employees leave the area where the work was performed.
+
+(ii) Change areas. The employer shall ensure that change areas are equipped with separate storage facilities for protective clothing and street clothing, in accordance with 29 CFR 1910.141(e).
+
+(iii) Equipment area. The equipment area shall be supplied with impermeable, labeled bags and containers for the containment and disposal of contaminated protective clothing and equipment.
+
+(2) Shower area. (i) Where feasible, shower facilities shall be provided which comply with 29 CFR 1910.141(d)(3) wherever the possibility of employee exposure to airborne levels of MDA in excess of the permissible exposure limit exists.
+
+(ii) Where dermal exposure to MDA occurs, the employer shall ensure that materials spilled or deposited on the skin are removed as soon as possible by methods which do not facilitate the dermal absorption of MDA.
+
+(3) Lunch Areas. (i) Whenever food or beverages are consumed at the worksite and employees are exposed to MDA the employer shall provide clean lunch areas were MDA levels are below the action level and where no dermal exposure to MDA can occur.
+
+(ii) The employer shall ensure that employees wash their hands and faces with soap and water prior to eating, drinking, smoking, or applying cosmetics.
+
+(iii) The employer shall ensure that employees do not enter lunch facilities with contaminated protective work clothing or equipment."	https://www.govinfo.gov/content/pkg/CFR-2025-title29-vol8/xml/CFR-2025-title29-vol8.xml	U.S. Government work; public domain under 17 U.S.C. § 105		
+osha-1926-2025-1926-651-01-p003	OSHA 29 CFR Part 1926 (2025 annual edition)	§ 1926.651 Specific excavation requirements.	"(i) Where oxygen deficiency (atmospheres containing less than 19.5 percent oxygen) or a hazardous atmosphere exists or could reasonably be expected to exist, such as in excavations in landfill areas or excavations in areas where hazardous substances are stored nearby, the atmospheres in the excavation shall be tested before employees enter excavations greater than 4 feet (1.22 m) in depth.
+
+(ii) Adequate precautions shall be taken to prevent employee exposure to atmospheres containing less than 19.5 percent oxygen and other hazardous atmospheres. These precautions include providing proper respiratory protection or ventilation in accordance with subparts D and E of this part respectively.
+
+(iii) Adequate precaution shall be taken such as providing ventilation, to prevent employee exposure to an atmosphere containing a concentration of a flammable gas in excess of 20 percent of the lower flammable limit of the gas.
+
+(iv) When controls are used that are intended to reduce the level of atmospheric contaminants to acceptable levels, testing shall be conducted as often as necessary to ensure that the atmosphere remains safe.
+
+(2) Emergency rescue equipment. (i) Emergency rescue equipment, such as breathing apparatus, a safety harness and line, or a basket stretcher, shall be readily available where hazardous atmospheric conditions exist or may reasonably be expected to develop during work in an excavation. This equipment shall be attended when in use.
+
+(ii) Employees entering bell-bottom pier holes, or other similar deep and confined footing excavations, shall wear a harness with a life-line securely attached to it. The lifeline shall be separate from any line used to handle materials, and shall be individually attended at all times while the employee wearing the lifeline is in the excavation."	https://www.govinfo.gov/content/pkg/CFR-2025-title29-vol8/xml/CFR-2025-title29-vol8.xml	U.S. Government work; public domain under 17 U.S.C. § 105		
+code-accord-v1-csv-all-semi-filtered-sentences-text-approved-do-04-p001	CODE-ACCORD English regulations sentence extracts v1.0.0	CODE-ACCORD English Regulations — CSV-All-Semi-Filtered-Sentences-Text-Approved_Document_A-Content.txt	"(1) The building shall be constructed so that the combined dead, imposed and wind loads are sustained and transmitted by it to the ground:(a) safely; and(b) without causing such deflection or deformation of any part of the building, or such movement of the ground, as will impair the stability of any part of another building.
+
+(2) In assessing whether a building complies with subparagraph (1) regard shall be had to the imposed and wind loads to which it is likely to be subjected in the ordinary course of its use for the purpose for which it is intended.
+
+The building shall be constructed so that ground movement caused by:(a) swelling, shrinkage or freezing of the subsoil; or(b) landslip or subsidence (other than subsidence arising from shrinkage), in so far as the risk can be reasonably foreseen, will not impair the stability of any part of the building.
+
+The design should be based on identification of the hazards to which the structure is likely to be subjected and assessment of the risks.
+
+The selection of relevant critical situations for design should be made reflecting the conditions that can reasonably be foreseen during future use.
+
+Dead load, imposed load and wind load should be in accordance with the current Codes of practice referred to in Section 1 of this document.
+
+The numeric values of safety factors, whether expressed explicitly or implicitly in design equations, or design values, should be derived from considerations of the above aspects of design and construction as a whole.
+
+Such conditions should be taken into account in the design of the building and its foundations.
+
+The Institution of Structural Engineers Technical Publication Appraisal of Existing Structures (third edition), 2010Note: With reference to design checks in the referenced Institution of Structural Engineers Technical Publication the choice of various partial factors should be made to suit the individual circumstances of each case.
+
+Section 2C Thickness of masonry walls in certain residential buildings of not more than three storeys, small singlestorey nonresidential buildings and annexes.
+
+Section 2A gives general rules which must be observed in following Sections 2B and 2C."	https://zenodo.org/api/records/10210022/files/Accord-Project%2FCODE-ACCORD-v1.0.0.zip/content	Creative Commons Attribution 4.0 International (CC BY 4.0)		
+osha-1926-2025-1926-651-01-p005	OSHA 29 CFR Part 1926 (2025 annual edition)	§ 1926.651 Specific excavation requirements.	"(iv) A registered professional engineer has approved the determination that such excavation work will not pose a hazard to employees.
+
+(3) Sidewalks, pavements, and appurtenant structure shall not be undermined unless a support system or another method of protection is provided to protect employees from the possible collapse of such structures.
+
+(j) Protection of employees from loose rock or soil. (1) Adequate protection shall be provided to protect employees from loose rock or soil that could pose a hazard by falling or rolling from an excavation face. Such protection shall consist of scaling to remove loose material; installation of protective barricades at intervals as necessary on the face to stop and contain falling material; or other means that provide equivalent protection.
+
+(2) Employees shall be protected from excavated or other materials or equipment that could pose a hazard by falling or rolling into excavations. Protection shall be provided by placing and keeping such materials or equipment at least 2 feet (.61 m) from the edge of excavations, or by the use of retaining devices that are sufficient to prevent materials or equipment from falling or rolling into excavations, or by a combination of both if necessary.
+
+(k) Inspections. (1) Daily inspections of excavations, the adjacent areas, and protective systems shall be made by a competent person for evidence of a situation that could result in possible cave-ins, indications of failure of protective systems, hazardous atmospheres, or other hazardous conditions. An inspection shall be conducted by the competent person prior to the start of work and as needed throughout the shift. Inspections shall also be made after every rainstorm or other hazard increasing occurrence. These inspections are only required when employee exposure can be reasonably anticipated.
+
+(2) Where the competent person finds evidence of a situation that could result in a possible cave-in, indications of failure of protective systems, hazardous atmospheres, or other hazardous conditions, exposed employees shall be removed from the hazardous area until the necessary precautions have been taken to ensure their safety."	https://www.govinfo.gov/content/pkg/CFR-2025-title29-vol8/xml/CFR-2025-title29-vol8.xml	U.S. Government work; public domain under 17 U.S.C. § 105		
+osha-1926-2025-1926-307-01-p006	OSHA 29 CFR Part 1926 (2025 annual edition)	§ 1926.307 Mechanical power-transmission apparatus.	"( b ) Where passage is regarded as necessary, there shall be a platform over the lower run guarded on either side by a railing completely filled in with wire mesh or other filler, or by a solid barrier. The upper run shall be so guarded as to prevent contact therewith either by the worker or by objects carried by him. In powerplants only the lower run of the belt need be guarded.
+
+(iv) Overhead chain and link belt drives are governed by the same rules as overhead horizontal belts and shall be guarded in the same manner as belts.
+
+(3) Vertical and inclined belts. (i) Vertical and inclined belts shall be enclosed by a guard conforming to standards in paragraphs (m) and (o) of this section.
+
+(ii) All guards for inclined belts shall be arranged in such a manner that a minimum clearance of 7 feet (2.128 m) is maintained between belt and floor at any point outside of guard.
+
+(4) Vertical belts. Vertical belts running over a lower pulley more than 7 feet (2.128 m) above floor or platform shall be guarded at the bottom in the same manner as horizontal overhead belts, if conditions are as stated in paragraphs (e)(2)(ii) ( a ) and ( c ) of this section.
+
+(5) Cone-pulley belts. (i) The cone belt and pulley shall be equipped with a belt shifter so constructed as to adequately guard the nip point of the belt and pulley. If the frame of the belt shifter does not adequately guard the nip point of the belt and pulley, the nip point shall be further protected by means of a vertical guard placed in front of the pulley and extending at least to the top of the largest step of the cone."	https://www.govinfo.gov/content/pkg/CFR-2025-title29-vol8/xml/CFR-2025-title29-vol8.xml	U.S. Government work; public domain under 17 U.S.C. § 105		
+osha-1926-2025-1926-800-01-p009	OSHA 29 CFR Part 1926 (2025 annual edition)	§ 1926.800 Underground construction.	"(ii) When using rapid excavation machines, continuous automatic flammable gas monitoring equipment shall be used to monitor the air at the heading, on the rib, and in the return air duct. The continuous monitor shall signal the heading, and shut down electric power in the affected underground work area, except for acceptable pumping and ventilation equipment, when 20 percent or more of the lower explosive limit for methane or other flammable gases is encountered.
+
+(iii) A manual flammable gas monitor shall be used as needed, but at least at the beginning and midpoint of each shift, to ensure that the limits prescribed in paragraphs (h) and (j) are not exceeded. In addition, a manual electrical shut down control shall be provided near the heading.
+
+(iv) Local gas tests shall be made prior to and continuously during any welding, cutting, or other hot work.
+
+(v) In underground operations driven by drill-and-blast methods, the air in the affected area shall be tested for flammable gas prior to re-entry after blasting, and continuously when employees are working underground.
+
+(3) Recordkeeping. A record of all air quality tests shall be maintained above ground at the worksite and be made available to the Secretary of Labor upon request. The record shall include the location, date, time, substance and amount monitored. Records of exposures to toxic substances shall be retained in accordance with § 1910.33 of this chapter. All other air quality test records shall be retained until completion of the project.
+
+(k) Ventilation. (1)(i) Fresh air shall be supplied to all underground work areas in sufficient quantities to prevent dangerous or harmful accumulation of dusts, fumes, mists, vapors or gases.
+
+(ii) Mechanical ventilation shall be provided in all underground work areas except when the employer can demonstrate that natural ventilation provides the necessary air quality through sufficient air volume and air flow.
+
+(2) A minimum of 200 cubic feet (5.7 m 3 ) of fresh air per minute shall be supplied for each employee underground."	https://www.govinfo.gov/content/pkg/CFR-2025-title29-vol8/xml/CFR-2025-title29-vol8.xml	U.S. Government work; public domain under 17 U.S.C. § 105		
+fdot-2018-07-710-4-01-p002	FDOT Standard Specifications for Road and Bridge Construction (July 2018)	FDOT 710-4 Application.	F o r c e n t e r l i n e r u m b l e s t r i p i n s t a l l a t i o n s w h e r e R P M s a r e i n conflict with the grinding, install Class D RPMs with the first application of standard paint. Remove Class D RPMs prior to grinding, then install Class B RPMs in an unground area after grinding. D o not apply final surface paint for bicycle arrows or bicycle messages, 24 inch longitudinal bars in special emphasis crosswalks, or route shields where preformed thermoplastic will be applied. I n s t a l l a l l R P M s i n accordance with Standard Plans, Indexes 706-001 and 711-003, prior to opening the road to traffic. T e m p o r a r y R P M s m u s t m e e t t h e r e q u i r e m e n t s o f S e c t ion 102. P e r m a n e n t R P M s m u s t m e e t t h e r e q u i r e m e n t s o f S e c t ion 706. 710-4.2 Thickness: Apply standard paint to attain a minimum wet film thickness in accordance with the manufacturer’s recommendations. Apply durable paint to attain a minimum wet film thickness of 0.025 inches or 25 mils. Measure, record, and certify on a Department approved form and submit to the Engineer, the thickness of white and yellow durable paint pavement markings in accordance with FM 5-541. 710-4.3 Retroreflectivity: Apply white and yellow standar d paint that will attain an initial retroreflectance of not less than 300 mcd/lx·m 2 and not less than 250 mcd/lx·m2, respectively. Apply white and yellow durable paint that will attain an initial retroreflectance of not less than 450 mcd/lx·m2 and not less than 300 mcd/lx·m2, respectively.	https://www.fdot.gov/docs/default-source/programmanagement/Implemented/SpecBooks/July2018/Files/718eBook.pdf	Florida public record; public domain under Fla. Const. art. I § 24 and Microdecisions, Inc. v. Skinner		
+ufgs-master-2026-05-03-30-53-01-p003	Unified Facilities Guide Specifications Master (May 2026)	UFGS 03 30 53 MISCELLANEOUS CAST-IN-PLACE CONCRETE	"The Government retains the option to sample and test [joint sealer, joint filler material, waterstop,] aggregates and concrete to determine compliance with the specifications. Provide facilities and labor as may be necessary to assist the Government in procurement of representative test samples. Obtain samples of aggregates at the point of batching in accordance with ASTM D75/D75M . Sample concrete in accordance with ASTM C172/C172M . Determine slump and air content in accordance with ASTM C143/C143M and ASTM C231/C231M , respectively, when cylinders are molded. Prepare, cure, and transport compression test specimens in accordance with ASTM C31/C31M . Test compression test specimens in accordance with ASTM C39/C39M . Take samples for strength tests not less than once each shift in which concrete is produced [from each strength of concrete required]. Provide a minimum of four 150 x 300 mm 6 x 12 inch or six 100 x 200 mm 4 x 8 inch specimens from each sample; two 150 x 300 mm 6 x 12 inch or three 100 x 200 mm 4 x 8 inch to be tested at 28 days (90 days if pozzolan or slag cement is used) for acceptance. Two 150 x 300mm 6 x 12 inch or three 4 x 8 inch will be tested at 7 days for information.
+
+Acceptance test results are the average strengths of two 150 x 300 mm 6 x 12 inch or three 100 x 200 mm 4 x 8 inch specimens tested at 28 days (90 days if pozzolan or slag cement is used). The strength of the concrete is considered satisfactory so long as the average of all three consecutive acceptance test results equal or exceed the specified compressive strength, f'c, and no individual acceptance test result falls below f'c by more than 3.4 MPa 500 psi .
+
+Apply a Class ""C"" finish to all surfaces except those specified to receive a Class ""D"" finish. Apply a Class ""D"" finish to all post-construction surfaces which will be permanently concealed. Surface requirements for the classes of finish required are as specified in ACI 117 ."	https://legacy.wbdg.org/FFC/DOD/UFGS/UFGS_M.zip	U.S. Government work; public domain under 17 U.S.C. § 105		
+osha-1926-2025-1926-404-01-p003	OSHA 29 CFR Part 1926 (2025 annual edition)	§ 1926.404 Wiring design and protection.	"(G) Tests performed as required in this paragraph shall be recorded. This test record shall identify each receptacle, cord set, and cord- and plug-connected equipment that passed the test and shall indicate the last date it was tested or the interval for which it was tested. This record shall be kept by means of logs, color coding, or other effective means and shall be maintained until replaced by a more current record. The record shall be made available on the jobsite for inspection by the Assistant Secretary and any affected employee.
+
+(2) Outlet devices. Outlet devices shall have an ampere rating not less than the load to be served and shall comply with the following:
+
+(i) Single receptacles. A single receptacle installed on an individual branch circuit shall have an ampere rating of not less than that of the branch circuit.
+
+(ii) Two or more receptacles. Where connected to a branch circuit supplying two or more receptacles or outlets, receptacle ratings shall conform to the values listed in Table K-4.
+
+(iii) Receptacles used for the connection of motors. The rating of an attachment plug or receptacle used for cord- and plug-connection of a motor to a branch circuit shall not exceed 15 amperes at 125 volts or 10 amperes at 250 volts if individual overload protection is omitted.
+
+(c) Outside conductors and lamps —(1) 600 volts, nominal, or less. Paragraphs (c)(1)(i) through (c)(1)(iv) of this section apply to branch circuit, feeder, and service conductors rated 600 volts, nominal, or less and run outdoors as open conductors.
+
+(i) Conductors on poles. Conductors supported on poles shall provide a horizontal climbing space not less than the following:
+
+(A) Power conductors below communication conductors—30 inches (762 mm) .
+
+(B) Power conductors alone or above communication conductors: 300 volts or less—24 inches (610 mm); more than 300 volts—30 inches (762 mm)."	https://www.govinfo.gov/content/pkg/CFR-2025-title29-vol8/xml/CFR-2025-title29-vol8.xml	U.S. Government work; public domain under 17 U.S.C. § 105		
+osha-1926-2025-1926-12-01-p004	OSHA 29 CFR Part 1926 (2025 annual edition)	§ 1926.12 Reorganization Plan No. 14 of 1950.	"(5) Federal Airport Act (49 U.S.C. 1114(b)). The act provides grant-in-aid funds for airport construction limited to general site preparation runways, taxiways, aprons, lighting appurtenant thereto, and fire, rescue, and maintenance buildings. The act excludes construction intended for use as a public parking facility for passenger automobiles and the cost of construction of any part of an airport building except such of those buildings or parts of buildings to house facilities or activities directly related to the safety of persons at the airport.
+
+(6) Housing Act of 1949 (42 U.S.C. 1459). Construction contracts awarded by local authorities financed with the assistance of loans and grants from the Federal Government. The construction programs are for slum clearance and urban renewal which includes rehabilitation grants, neighborhood development programs, neighborhood renewal plans, community renewal, demolition projects, and assistance for blighted areas. See the Housing Act of 1964, paragraph (b)(21) of this section, concerning financial assistance for low-rent housing for domestic farm labor.
+
+(7) School Survey and Construction Act of 1950 (20 U.S.C. 636). This act provides for a Federal grant-in-aid program to assist in the construction of schools in federally affected areas.
+
+(8) Defense Housing & Community Facilities & Services Act of 1951 (42 U.S.C. 1592i). Inactive Program.
+
+(9) United States Housing Act of 1937 (42 U.S.C. 1416). This statute covers the construction of low-rent public housing and slum clearance projects awarded by local authorities. These projects are financed with the assistance of loans and grants from the Federal Government. The slum clearance is the demolition and removal of buildings from any slum area to be used for a low-rent housing project."	https://www.govinfo.gov/content/pkg/CFR-2025-title29-vol8/xml/CFR-2025-title29-vol8.xml	U.S. Government work; public domain under 17 U.S.C. § 105		
+osha-1926-2025-1926-1437-01-p006	OSHA 29 CFR Part 1926 (2025 annual edition)	§ 1926.1437 Floating cranes/derricks and land cranes/derricks on barges.	"(2) The employer must ensure that the manufacturer's specifications and limitations with respect to environmental, operational, and in-transit loads for a barge, pontoon, vessel, or other means of flotation are not exceeded or violated.
+
+(3) When the manufacturer's specifications and limitations are unavailable, the employer must ensure that the specifications and limitations established by a qualified person with respect to environmental, operational and in-transit loads for the barge, pontoons, vessel, or other means of flotation are not exceeded or violated.
+
+(l) [Reserved]
+
+(m) Floating cranes/derricks. For equipment designed by the manufacturer (or employer) for marine use by permanent attachment to barges, pontoons, vessels or other means of flotation:
+
+(1) Load charts. (i) The employer must not exceed the manufacturer load charts applicable to operations on water. When using these charts, the employer must comply with all parameters and limitations (such as dynamic and environmental parameters) applicable to the use of the charts.
+
+(ii) The employer must ensure that load charts take into consideration a minimum wind speed of 40 miles per hour.
+
+(2) The employer must ensure that the requirements for maximum allowable list and maximum allowable trim as specified in Table M1 of this section are met.
+
+(3) The employer must ensure that the equipment is stable under the conditions specified in Tables M2 and M3 of this section. ( Note : Freeboard is the vertical distance between the water line and the main deck of the vessel.)
+
+(4) If the equipment is employer-made, it must not be used unless the employer has documents demonstrating that the load charts and applicable parameters for use meet the requirements of paragraphs (m)(1) through (3) of this section. Such documents must be signed by a registered professional engineer who is a qualified person with respect to the design of this type of equipment (including the means of flotation).
+
+(5) The employer must ensure that the barge, pontoons, vessel or other means of flotation used:"	https://www.govinfo.gov/content/pkg/CFR-2025-title29-vol8/xml/CFR-2025-title29-vol8.xml	U.S. Government work; public domain under 17 U.S.C. § 105		
+ufgs-master-2026-05-08-39-55-00-20-01-p002	Unified Facilities Guide Specifications Master (May 2026)	UFGS 08 39 55.00 20 NAVY STANDARD EARTH-COVERED MAGAZINE DOORS	The general contractor must select a single manufacturer to provide a complete blast door system, including but not limited to the blast door and all associated components, hardware, rail, trench, trench cover assembly, plow-type trench cover lifting system (plow system), and embedded plates, including controls, motors, and installation. Provide blast-resistant magazine door system in accordance with the non-deviational standard drawings for door type[ CLWS single bay][ CLWS double bay][ Box Type G][ Box Type H][ MSM v2] [_____] and UFC 4-420-01 . This door system is designed to resist all wind, seismic, and blast effects, including fragment, ballistic, and forced entry resistance. Door system includes flashing, seals, weather stripping, controls, operators, electrical power, low voltage, security, and grounding as well as access for installation, maintenance, and replacement of all door components including, but not limited to, operators, motors, and drive. The door system size and arrangement of doors, top guides, bottom rails with drainage, and plow system, including details at head, sill, jambs, and door/frame and door/sill interfaces are specifically indicated based upon the performance standards required by the Government. The single manufacturer is responsible for providing all door components and completing the design of items not fully designed in the standard drawings. The entire door system described in the standard drawings must be manufactured and installed by a single manufacturer or the single manufacturer's representative, sanctioned by the manufacturer.	https://legacy.wbdg.org/FFC/DOD/UFGS/UFGS_M.zip	U.S. Government work; public domain under 17 U.S.C. § 105		
+osha-1926-2025-1926-1401-01-p010	OSHA 29 CFR Part 1926 (2025 annual edition)	§ 1926.1401 Definitions.	"Special hazard warnings means warnings of site-specific hazards (for example, proximity of power lines).
+
+Stability (flotation device) means the tendency of a barge, pontoons, vessel or other means of flotation to return to an upright position after having been inclined by an external force.
+
+Standard Method means the protocol in appendix A of this subpart for hand signals.
+
+Such as means “such as, but not limited to.”
+
+Superstructure: See Upperworks.
+
+Tagline means a rope (usually fiber) attached to a lifted load for purposes of controlling load spinning and pendular motions or used to stabilize a bucket or magnet during material handling operations.
+
+Tender means an individual responsible for monitoring and communicating with a diver.
+
+Tilt up or tilt down operation means raising/lowering a load from the horizontal to vertical or vertical to horizontal.
+
+Tower crane is a type of lifting structure which utilizes a vertical mast or tower to support a working boom (jib) in an elevated position. Loads are suspended from the working boom. While the working boom may be of the fixed type (horizontal or angled) or have luffing capability, it can always rotate to swing loads, either by rotating on the top of the tower (top slewing) or by the rotation of the tower (bottom slewing). The tower base may be fixed in one location or ballasted and moveable between locations. Mobile cranes that are configured with luffing jib and/or tower attachments are not considered tower cranes under this section.
+
+Travel bogie (tower cranes) is an assembly of two or more axles arranged to permit vertical wheel displacement and equalize the loading on the wheels.
+
+Trim means angle of inclination about the transverse axis of a barge, pontoons, vessel or other means of floatation.
+
+Two blocking means a condition in which a component that is uppermost on the hoist line such as the load block, hook block, overhaul ball, or similar component, comes in contact with the boom tip, fixed upper block or similar component. This binds the system and continued application of power can cause failure of the hoist rope or other component."	https://www.govinfo.gov/content/pkg/CFR-2025-title29-vol8/xml/CFR-2025-title29-vol8.xml	U.S. Government work; public domain under 17 U.S.C. § 105		
+ufgs-master-2026-05-27-10-00-01-p009	Unified Facilities Guide Specifications Master (May 2026)	UFGS 27 10 00 BUILDING TELECOMMUNICATIONS CABLING SYSTEM	"Products manufactured more than 1-year prior to date of delivery to site must not be used, unless specified otherwise. Products must not be delivered to site earlier than 6 months prior to installation.
+
+Provide protection from weather, moisture, extreme heat and cold, dirt, dust, and other contaminants for telecommunications cabling and equipment placed in storage. Visual inspection, for damage, of all material must be performed prior to installation.
+
+Telecommunication spaces must comply with UFC 3-580-01 paragraph 2-3.1.3.3 and as indicated in Division 23 specifications. Connecting hardware must be rated for operation under ambient conditions of 0 to 60 degrees C 32 to 140 degrees F and in the range of 0 to 95 percent relative humidity, noncondensing unless more stringent criteria are called out by the designer.
+
+The equipment items must be supported by service organizations which are reasonably convenient to the equipment installation in order to render satisfactory service to the equipment on a regular and emergency basis during the warranty period of the contract and as required in Section 01 78 00 CLOSEOUT SUBMITTALS.
+
+Provide seismic details[ conforming to[ Section 13 48 73 SEISMIC CONTROL FOR NONSTRUCTURAL COMPONENTS][ and to][ Section 26 05 48 SEISMIC PROTECTION FOR ELECTRICAL EQUIPMENT]][ as indicated].
+
+Commercial off the shelf manuals must be furnished for operation, installation, configuration, and maintenance of products provided as a part of the Telecommunications Cabling and Pathway System , Data Package 5. Submit draft operations and maintenance data, drawings, and record documentation prior to the start of final acceptance testing and commissioning. Submit final operations and maintenance data in accordance with Section 01 78 23 OPERATION AND MAINTENANCE DATA and as specified herein not later than [2][_____] months prior to the date of beneficial occupancy. In addition to requirements of Data Package 5, include the requirements of paragraphs TELECOMMUNICATIONS DRAWINGS, TELECOMMUNICATIONS SPACE DRAWINGS, and RECORD DOCUMENTATION. Ensure that these drawings and documents depict the as-built configuration."	https://legacy.wbdg.org/FFC/DOD/UFGS/UFGS_M.zip	U.S. Government work; public domain under 17 U.S.C. § 105		
+code-accord-v1-csv-all-semi-filtered-sentences-text-approved-do-08-p007	CODE-ACCORD English regulations sentence extracts v1.0.0	CODE-ACCORD English Regulations — CSV-All-Semi-Filtered-Sentences-Text-Approved_Document_F_V1-Content.txt	"If this is unavoidable, intakes should be located to meet both of the following conditions.
+
+NOTE: In these circumstances, expert advice should be sought.
+
+Location of exhaust outlets.
+
+2.7 Exhaust outlets should be located so that both of the following are achieved.
+
+2.8 Where there is a prevailing wind direction, exhaust outlets should be downwind of intakes.
+
+NOTE: Ventilation through infiltration should be considered to be part of the ventilation provision of a dwelling.
+
+For installing energy efficiency measures including window replacement, paragraphs 3.6 to 3.13 and 3.14 to 3.16.c. For replacing windows only, paragraphs 3.14 to 3.16. d. For the addition of a habitable room, paragraphs 3.17 to 3.20. e. For the addition of a conservatory, paragraphs 3.21 to 3.24.f. For the addition of a wet room, paragraphs 3.25 to 3.29.g. For refurbishing a kitchen or bathroom, paragraphs 3.30 to 3.32. h. For work done to improve the ventilation of the dwelling that was not triggered by the building work in (a) to (g), Section 1 should be followed.
+
+Guidance in Section 1 should be followed.
+
+The assessment should be carried out by one of the following means.
+
+NOTE: Following BSI PAS 2035 is considered to be an adequate means of demonstrating compliance with paragraph 3.6.
+
+NOTE: The simplified method set out in paragraphs 3.8 to 3.13 is designed to apply to an existing dwelling that is assumed to have adequate means of ventilation through a combination of purposeprovided ventilation and infiltration.
+
+If the property differs significantly from this assumption, the requirements of paragraph 3.6 must still be met.
+
+This should be demonstrated through seeking expert advice or using another suitable method.
+
+3.8 When carrying out energy efficiency measures on an existing dwelling, Table 3.1 should be used to calculate the number of major and minor energy efficiency measures involved."	https://zenodo.org/api/records/10210022/files/Accord-Project%2FCODE-ACCORD-v1.0.0.zip/content	Creative Commons Attribution 4.0 International (CC BY 4.0)		
+osha-1926-2025-1926-62-01-p074	OSHA 29 CFR Part 1926 (2025 annual edition)	§ 1926.62 Lead.	"2. Hemoglobin and hematocrit determinations, red cell indices, and examination of the peripheral blood smear to evaluate red blood cell morphology
+
+3. Blood urea nitrogen
+
+4. Serum creatinine
+
+5. Routine urinalysis with microscopic examination.
+
+6. A zinc protoporphyrin level.
+
+In addition to the above, the physician is authorized to order any further laboratory or other tests which he or she deems necessary in accordance with sound medical practice. The evaluation must also include pregnancy testing or laboratory evaluation of male fertility if requested by the employee. Additional tests which are probably not warranted on a routine basis but may be appropriate when blood lead and ZPP levels are equivocal include delta aminolevulinic acid and coproporphyrin concentrations in the urine, and dark-field illumination for detection of basophilic stippling in red blood cells.
+
+If an anemia is detected further studies including a careful examination of the peripheral smear, reticulocyte count, stool for occult blood, serum iron, total iron binding capacity, bilirubin, and, if appropriate, vitamin B12 and folate may be of value in attempting to identify the cause of the anemia.
+
+If a peripheral neuropathy is suspected, nerve conduction studies are warranted both for diagnosis and as a basis to monitor any therapy.
+
+If renal disease is questioned, a 24 hour urine collection for creatinine clearance, protein, and electrolytes may be indicated. Elevated uric acid levels may result from lead-induced renal disease and a serum uric acid level might be performed.
+
+An electrocardiogram and chest x-ray may be obtained as deemed appropriate.
+
+Sophisticated and highly specialized testing should not be done routinely and where indicated should be under the direction of a specialist.
+
+The blood lead level at present remains the single most important test to monitor lead exposure and is the test used in the medical surveillance program under the lead standard to guide employee medical removal. The ZPP has several advantages over the blood lead level. Because of its relatively recent development and the lack of extensive data concerning its interpretation, the ZPP currently remains an ancillary test."	https://www.govinfo.gov/content/pkg/CFR-2025-title29-vol8/xml/CFR-2025-title29-vol8.xml	U.S. Government work; public domain under 17 U.S.C. § 105		
+osha-1926-2025-1926-6-01-p007	OSHA 29 CFR Part 1926 (2025 annual edition)	§ 1926.6 Incorporation by reference.	"(35) American National Standards Institute (ANSI) Z89.1-2003, American National Standard for Industrial Head Protection; IBR approved for § 1926.100(b)(1)(ii). Copies of ANSI Z89.1-2003 are available for purchase only from the International Safety Equipment Association, 1901 North Moore Street, Arlington, VA 22209-1762; telephone: 703-525-1695; fax: 703-528-2148; Web site: www.safetyequipment.org.
+
+(36) American National Standards Institute (ANSI) Z89.1-1997, American National Standard for Personnel Protection—Protective Headwear for Industrial Workers—Requirements; IBR approved for § 1926.100(b)(1)(iii). Copies of ANSI Z89.1-1997 are available for purchase only from the International Safety Equipment Association, 1901 North Moore Street, Arlington, VA 22209-1762; telephone: 703-525-1695; fax: 703-528-2148; Web site: www.safetyequipment.org.
+
+(f) The following material is available for purchase from standards resellers such as the Document Center Inc., 111 Industrial Road, Suite 9, Belmont, CA 94002; telephone: 650-591-7600; fax: 650-591-7617; e-mail: info@document-center.com ; Web site: http://www.document-center.com/ :
+
+(1) ANSI B15.1-1953 (R1958), Safety Code for Mechanical Power-Transmission Apparatus, revised 1958, IBR approved for § 1926.300(b)(2).
+
+(2) ANSI B30.5-1968, Crawler, Locomotive, and Truck Cranes, approved Dec. 16, 1968, IBR approved for § 1926.1433(a).
+
+(g) The following material is available for purchase from the American Society for Testing and Materials (ASTM), ASTM International, 100 Barr Harbor Drive, PO Box C700, West Conshohocken, PA, 19428-2959; telephone: 610-832-9585; fax: 610-832-9555; e-mail: service@astm.org; Web site: http://www.astm.org/:"	https://www.govinfo.gov/content/pkg/CFR-2025-title29-vol8/xml/CFR-2025-title29-vol8.xml	U.S. Government work; public domain under 17 U.S.C. § 105		
+code-accord-v1-csv-all-semi-filtered-sentences-text-approved-do-11-p029	CODE-ACCORD English regulations sentence extracts v1.0.0	CODE-ACCORD English Regulations — CSV-All-Semi-Filtered-Sentences-Text-Approved_Document_L_Volume_1_Content.txt	"This test should be conducted on the entire system, which typically comprises the heat pump, header pipes, manifold and all ground arrays.
+
+d. Antifreeze and biocide should be added to ground heat exchangers as appropriate, in line with manufacturers instructions.
+
+8.12 For district heat networks and community heating systems, both of the following should be done.
+
+Systems should be commissioned to optimise the use of energy for pumping.
+
+Flow rates in individual heat emitters should be balanced using either of the following.
+
+8.13 All installed equipment in underfloor heating systems should be commissioned in accordance with BS EN 12644.
+
+(2) The person carrying out the work shall not later than five days after the work has been completed provide to the owner sufficient information about the building, the fixed building services and their maintenance requirements so that the building can be operated in such a manner as to use no more fuel and power than is reasonable in the circumstances.
+
+(2) The person carrying out the work must, not later than five days after the work has been completed, provide to the owner sufficient information about the system for onsite electricity generation in respect of its operation and maintenance requirements so that the system may be operated and maintained in such a manner as to produce the maximum electricity that is reasonable in the circumstances and delivers this electricity to the optimal place for use.
+
+Section 9: Providing information.
+
+Operating and maintenance instructions.
+
+9.1 For a new dwelling and for work to an existing dwelling, operating and maintenance instructions should be given to the owners of the dwelling for any fixed building services and onsite electricity generation installed as part of the work.
+
+The documentation should be all of the following.
+
+Additional information for new dwellings.
+
+9.3 For new dwellings, a signed copy of the Building Regulations England Part L compliance report (BREL report) and photographic evidence of the build quality should be provided to the home-owner.
+
+Additional information for work in existing buildings."	https://zenodo.org/api/records/10210022/files/Accord-Project%2FCODE-ACCORD-v1.0.0.zip/content	Creative Commons Attribution 4.0 International (CC BY 4.0)		
+ufgs-master-2026-05-26-05-13-01-p012	Unified Facilities Guide Specifications Master (May 2026)	UFGS 26 05 13 MEDIUM-VOLTAGE CABLES	"Have waterproof protective coverings available on the work site to protect against moisture while a splice is being made. Use pumps to keep manholes dry during splicing operations. Never make a splice or termination with the interior of a cable exposed to moisture. Use a manhole ring at least [150][_____] millimeter [6][_____] inches above ground around the manhole entrance to keep surface water from entering the manhole. Before starting the splice, plug unused ducts and stop water seepage through ducts in use.
+
+Use cable pulling sheaves of adequate size where necessary to prevent damage to the cable. Place cables straight and parallel in the trays in a [flat spaced][trefoil] arrangement with a minimum crossing of cables. Secure cables to the tray as specified. Install identification markers at intervals not to exceed [_____] 18 feet . After all work in the area containing new cables is complete, clean the trays of all dirt and trash generated by the new cable installation. If cable is moved in the cleaning process, reposition to the correct final cable positions in the trays.
+
+The minimum radius to which an insulated conductor or a multiconductor cable may be bent, without specific approval, whether permanently or temporarily during installation, is 12 times the overall diameter of the completed cable for tape shielded cables and 10 times the overall diameter for other cables, or as otherwise recommended by the manufacturer. For multiconductor cable, follow manufacturer's recommendation for type of cable involved.
+
+For cables installed in vertical wireways, provide supports or grips that provide adequate support of the weight of cables as described in NFPA 70 Table 300.19(A). Determine the size of each support or grip in accordance with the manufacturer's recommendations for each diameter and weight of cable to be secured or supported.
+
+Install fixed cleats and unattached cleats at spacing no further than the calculated values as provided by the manufacturer."	https://legacy.wbdg.org/FFC/DOD/UFGS/UFGS_M.zip	U.S. Government work; public domain under 17 U.S.C. § 105		
+osha-1926-2025-1926-1101-01-p098	OSHA 29 CFR Part 1926 (2025 annual edition)	§ 1926.1101 Asbestos.	"Asbestos is a known carcinogen. Take care when sampling. While in an asbestos-containing atmosphere, a properly selected and fit-tested respirator should be worn. Take samples in a manner to cause the least amount of dust. Follow these general guidelines:
+
+(a) Do not make unnecessary dust.
+
+(b) Take only a small amount (1 to 2 g).
+
+(c) Tightly close the sample container.
+
+(d) Use encapsulant to seal the spot where the sample was taken, if necessary.
+
+Samples of any suspect material should be taken from an inconspicuous place. Where the material is to remain, seal the sampling wound with an encapsulant to eliminate the potential for exposure from the sample site. Microscopy requires only a few milligrams of material. The amount that will fill a 20 mL scintillation vial is more than adequate. Be sure to collect samples from all layers and phases of material. If possible, make separate samples of each different phase of the material. This will aid in determining the actual hazard. DO NOT USE ENVELOPES, PLASTIC OR PAPER BAGS OF ANY KIND TO COLLECT SAMPLES. The use of plastic bags presents a contamination hazard to laboratory personnel and to other samples. When these containers are opened, a bellows effect blows fibers out of the container onto everything, including the person opening the container.
+
+If a cork-borer type sampler is available, push the tube through the material all the way, so that all layers of material are sampled. Some samplers are intended to be disposable. These should be capped and sent to the laboratory. If a non-disposable cork borer is used, empty the contents into a scintillation vial and send to the laboratory. Vigorously and completely clean the cork borer between samples.
+
+Samples packed in glass vials must not touch or they might break in shipment.
+
+(a) Seal the samples with a sample seal over the end to guard against tampering and to identify the sample.
+
+(b) Package the bulk samples in separate packages from the air samples. They may cross-contaminate each other and will invalidate the results of the air samples."	https://www.govinfo.gov/content/pkg/CFR-2025-title29-vol8/xml/CFR-2025-title29-vol8.xml	U.S. Government work; public domain under 17 U.S.C. § 105		
+fdot-2018-07-300-5-01-p001	FDOT Standard Specifications for Road and Bridge Construction (July 2018)	FDOT 300-5 Cleaning Base And Protection Of Adjacent Work.	Before applying any bituminous material, remove all loose material, dust, sand, dirt, caked clay, and other foreign material which might prevent proper bond with the existing surface for the full width of the application. Take particular care in cleaning the outer edges of the strip to be treated, to ensure the prime or tack coat will adhere. When applying prime or tack coat adjacent to curb and gutter, valley gutter, or any other concrete surfaces, cover such concrete surfaces, except where they are to be covered with a bituminous wearing course, with heavy paper or otherwise protect them as approved by the Engineer, while applying prime or tack coat. Remove any bituminous material deposited on such concrete surfaces.	https://www.fdot.gov/docs/default-source/programmanagement/Implemented/SpecBooks/July2018/Files/718eBook.pdf	Florida public record; public domain under Fla. Const. art. I § 24 and Microdecisions, Inc. v. Skinner		
+ufgs-master-2026-05-07-24-00-01-p007	Unified Facilities Guide Specifications Master (May 2026)	UFGS 07 24 00 EXTERIOR INSULATION AND FINISH SYSTEMS	"Manufacturer's standard product, including primer as required, must be compatible with substrate and insulation board to which the system is applied.
+
+Conform to ASTM C847 , 1.4 kg/sqm 2.5 lb/sqyd , self-furring, galvanized.
+
+Corrosion resistant and as approved by EIFS manufacturer. Select fastener type and pattern based on applicable wind loads and substrate into which fastener will be attached, to provide the necessary pull-out, tensile, and shear strengths.
+
+Provide only thermal insulation recommended by the EIFS manufacturer for the type of application intended.
+
+Insulation board must be standard product of manufacturer and must be compatible with other system components. Boards must be factory marked individually with the manufacturer's name or trademark, the material specification number, the R-value at 24 degree C 75 degree F , and thickness. No layer of insulation can be less than 20 mm 3/4 inch thick. The maximum thickness of all layers must not exceed 100 mm 4 inches . Insulation Board must be certified as aged, in block form, prior to cutting and shipping, a minimum of 6 weeks by air drying, or equivalent.
+
+Thermal resistance: As indicated on drawings.
+
+Insulating material: [ ASTM C578 ] Type I as recommended by the EIFS manufacturer and treated to be compatible with other EIFS components. Age insulation by air drying a minimum of 6 weeks prior to cutting and shipping.
+
+Drainage: Preform channels into the interior face of insulation board or provide polypropylene drainage lath spacer to provide water drainage system.
+
+Recycled Content: Provide insulation material that has minimum of 10 percent recycled material. Provide data identifying percentage of recycled content for insulation materials .
+
+Manufacturer's standard product and compatible with other system components.
+
+Conform to ASTM C150/C150M , Type I or II as required, fresh and free of lumps, and approved by the systems manufacturer.
+
+Reinforcing fabric mesh must be alkali-resistant, balanced, open weave, glass fiber fabric made from twisted multi-end strands specifically treated for compatibility with the other system materials, and comply with ASTM E2098/E2098M and as recommended by EIFS manufacturer."	https://legacy.wbdg.org/FFC/DOD/UFGS/UFGS_M.zip	U.S. Government work; public domain under 17 U.S.C. § 105		
