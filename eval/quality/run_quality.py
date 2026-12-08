@@ -6,7 +6,7 @@ import hashlib
 import json
 import os
 from pathlib import Path
-from typing import Any, Mapping
+from typing import Any, Callable, Mapping
 
 import numpy as np
 import pandas as pd
@@ -14,7 +14,7 @@ import pandas as pd
 from eval.common.client import EmbeddingClient
 from eval.common.config import load_config
 from eval.common.seeds import set_all_seeds
-from eval.quality.metrics import ndcg_at_k, recall_at_k
+from eval.quality.metrics import per_query_ndcg_at_k, per_query_recall_at_k
 
 # Corpus text composition protocol. BEIR and MTEB embed corpus documents as
 # (title + " " + text).strip(); published SciFact numbers assume this. The tag
@@ -74,10 +74,52 @@ def load_dataset(dataset_dir: Path) -> tuple[list[str], list[str], list[str], li
     return corpus_ids, corpus_texts, query_ids, query_texts, qrels
 
 
-def _cache_path(cache_dir: Path, dataset_name: str, dataset_sha: str, model: str, split: str) -> Path:
+def _cache_path(
+    cache_dir: Path,
+    dataset_name: str,
+    dataset_sha: str,
+    model: str,
+    split: str,
+    prefix: str = "",
+    source: str = "",
+) -> Path:
+    """Vector-cache file for one (dataset, model, split).
+
+    `prefix` is the model's input prefix for this split and `source` names the
+    embedding path ("" = the HTTP service, "offline" = direct encoder). Both are
+    folded into the name only when non-empty, so caches for unprefixed service
+    models keep their original names and stay valid.
+    """
     safe_dataset = dataset_name.replace("/", "_")
     safe_model = model.replace("/", "_")
-    return cache_dir / f"{safe_dataset}_{dataset_sha[:12]}_{TEXT_PROTOCOL}_{safe_model}_{split}.npz"
+    name = f"{safe_dataset}_{dataset_sha[:12]}_{TEXT_PROTOCOL}_{safe_model}_{split}"
+    if prefix:
+        name += f"_pfx-{hashlib.sha256(prefix.encode('utf-8')).hexdigest()[:8]}"
+    if source:
+        name += f"_{source}"
+    return cache_dir / f"{name}.npz"
+
+
+def embed_with_cache(
+    embed_batch: Callable[[list[str]], np.ndarray],
+    cache_path: Path,
+    ids: list[str],
+    texts: list[str],
+) -> tuple[np.ndarray, int]:
+    """Return vectors for `texts`, reusing `cache_path` when its ids match."""
+    if cache_path.exists():
+        data = np.load(cache_path, allow_pickle=False)
+        cached_ids = [str(x) for x in data["ids"].tolist()]
+        if cached_ids == ids:
+            vectors = data["vectors"].astype(np.float32)
+            dims = int(vectors.shape[1]) if vectors.ndim == 2 else 0
+            return vectors, dims
+
+    matrix = np.asarray(embed_batch(texts), dtype=np.float32)
+    cache_path.parent.mkdir(parents=True, exist_ok=True)
+    np.savez_compressed(cache_path, ids=np.asarray(ids), vectors=matrix)
+    dims = int(matrix.shape[1]) if matrix.ndim == 2 else 0
+    return matrix, dims
 
 
 def embed_texts_with_cache(
@@ -89,30 +131,23 @@ def embed_texts_with_cache(
     ids: list[str],
     texts: list[str],
     cache_dir: Path,
+    input_type: str | None = None,
+    prefix: str = "",
 ) -> tuple[np.ndarray, int]:
-    cache_dir.mkdir(parents=True, exist_ok=True)
-    cache_path = _cache_path(cache_dir, dataset_name, dataset_sha, model_name, split)
-    if cache_path.exists():
-        data = np.load(cache_path, allow_pickle=False)
-        cached_ids = [str(x) for x in data["ids"].tolist()]
-        if cached_ids == ids:
-            vectors = data["vectors"].astype(np.float32)
-            dims = int(vectors.shape[1]) if vectors.ndim == 2 else 0
-            return vectors, dims
+    """Embed through the HTTP service, declaring `input_type` so the service
+    applies the model's configured prefix (`prefix` is only used for the cache key)."""
+    cache_path = _cache_path(cache_dir, dataset_name, dataset_sha, model_name, split, prefix=prefix)
 
-    vectors: list[list[float]] = []
-    dims = 0
-    total = len(texts)
-    for idx, text in enumerate(texts, start=1):
-        result = client.embed(model_name=model_name, text=text)
-        vectors.append(result.vector)
-        dims = result.dims
-        if idx % 100 == 0 or idx == total:
-            print(f"{dataset_name}/{model_name}/{split}: embedded {idx}/{total}")
+    def _embed_batch(batch: list[str]) -> np.ndarray:
+        vectors: list[list[float]] = []
+        total = len(batch)
+        for idx, text in enumerate(batch, start=1):
+            vectors.append(client.embed(model_name=model_name, text=text, input_type=input_type).vector)
+            if idx % 100 == 0 or idx == total:
+                print(f"{dataset_name}/{model_name}/{split}: embedded {idx}/{total}")
+        return np.asarray(vectors, dtype=np.float32)
 
-    matrix = np.asarray(vectors, dtype=np.float32)
-    np.savez_compressed(cache_path, ids=np.asarray(ids), vectors=matrix)
-    return matrix, dims
+    return embed_with_cache(_embed_batch, cache_path, ids, texts)
 
 
 def _normalize_rows(matrix: np.ndarray) -> np.ndarray:
@@ -147,6 +182,43 @@ def retrieve_rankings(
     return rankings
 
 
+def score_rankings(
+    rankings: Mapping[str, list[str]],
+    qrels: Mapping[str, Mapping[str, int]],
+    k_values: list[int],
+    include_ndcg: bool = True,
+) -> tuple[dict[str, float], dict[str, dict[str, float]]]:
+    """Mean metrics plus per-query values (metric -> {query_id: value})."""
+    per_query: dict[str, dict[str, float]] = {}
+    for k in k_values:
+        per_query[f"recall@{k}"] = per_query_recall_at_k(rankings, qrels, k)
+    if include_ndcg:
+        per_query["nDCG@10"] = per_query_ndcg_at_k(rankings, qrels, 10)
+    means = {
+        metric: (float(sum(values.values()) / len(values)) if values else 0.0)
+        for metric, values in per_query.items()
+    }
+    return means, per_query
+
+
+def write_per_query(
+    per_query_dir: Path,
+    dataset_name: str,
+    system: str,
+    per_query: Mapping[str, Mapping[str, float]],
+) -> Path:
+    """Write one CSV of per-query metric values; the input to significance tests."""
+    per_query_dir.mkdir(parents=True, exist_ok=True)
+    metrics = list(per_query)
+    query_ids = sorted({qid for values in per_query.values() for qid in values})
+    frame = pd.DataFrame(
+        {"query_id": query_ids, **{m: [per_query[m].get(q, np.nan) for q in query_ids] for m in metrics}}
+    )
+    path = per_query_dir / f"{dataset_name.replace('/', '_')}__{system.replace('/', '_')}.csv"
+    frame.to_csv(path, index=False)
+    return path
+
+
 def run_quality(config_path: Path, output_csv: Path, plots: bool = False) -> pd.DataFrame:
     config = load_config(config_path)
     set_all_seeds(int(config["seed"]))
@@ -162,6 +234,7 @@ def run_quality(config_path: Path, output_csv: Path, plots: bool = False) -> pd.
         read_timeout=float(timeout_cfg["read_seconds"]),
     )
     model_dims = client.validate_models(list(config["models"]))
+    model_info = {m.name: m for m in client.models()}
 
     datasets_root = Path(str(config["datasets"]["root_dir"]))
     quality_cfg = config["quality"]
@@ -170,6 +243,7 @@ def run_quality(config_path: Path, output_csv: Path, plots: bool = False) -> pd.
     max_k = max(k_values)
     include_ndcg = bool(quality_cfg.get("include_ndcg_at_10", True))
     vector_cache_dir = Path(str(quality_cfg["vector_cache_dir"]))
+    per_query_dir = output_csv.parent / "per_query"
 
     rows: list[dict[str, Any]] = []
     try:
@@ -183,6 +257,7 @@ def run_quality(config_path: Path, output_csv: Path, plots: bool = False) -> pd.
 
             for model_name in config["models"]:
                 model_name = str(model_name)
+                info = model_info[model_name]
                 corpus_vectors, dims_corpus = embed_texts_with_cache(
                     client=client,
                     model_name=model_name,
@@ -192,6 +267,8 @@ def run_quality(config_path: Path, output_csv: Path, plots: bool = False) -> pd.
                     ids=corpus_ids,
                     texts=corpus_texts,
                     cache_dir=vector_cache_dir,
+                    input_type="passage",
+                    prefix=info.passage_prefix,
                 )
                 query_vectors, dims_queries = embed_texts_with_cache(
                     client=client,
@@ -202,6 +279,8 @@ def run_quality(config_path: Path, output_csv: Path, plots: bool = False) -> pd.
                     ids=query_ids,
                     texts=query_texts,
                     cache_dir=vector_cache_dir,
+                    input_type="query",
+                    prefix=info.query_prefix,
                 )
 
                 if dims_corpus != dims_queries:
@@ -230,12 +309,14 @@ def run_quality(config_path: Path, output_csv: Path, plots: bool = False) -> pd.
                     "dims": dims_corpus,
                     "queries": len(query_ids),
                     "corpus": len(corpus_ids),
+                    "path": "service",
+                    "query_prefix": info.query_prefix,
+                    "passage_prefix": info.passage_prefix,
                 }
-                for k in k_values:
-                    row[f"recall@{k}"] = recall_at_k(rankings, qrels, k)
-                if include_ndcg:
-                    row["nDCG@10"] = ndcg_at_k(rankings, qrels, 10)
+                means, per_query = score_rankings(rankings, qrels, k_values, include_ndcg)
+                row.update(means)
                 rows.append(row)
+                write_per_query(per_query_dir, dataset_name, model_name, per_query)
     finally:
         client.close()
 
