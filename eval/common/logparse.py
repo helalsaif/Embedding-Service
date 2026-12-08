@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import json
+import re
 from pathlib import Path
 from typing import Any
 
@@ -14,6 +15,18 @@ REQUEST_COLUMNS = (
     "latency_ms",
     "cache_hit",
 )
+
+
+# `docker compose logs` prefixes every line with the container name and a pipe,
+# e.g. "embedding-service-1  | {...}". Logs captured before run_perf.sh passed
+# --no-log-prefix carry this prefix, so strip it before JSON decoding.
+_COMPOSE_PREFIX = re.compile(r"^\S+\s*\|\s?")
+
+
+def _strip_compose_prefix(line: str) -> str:
+    if line.lstrip().startswith("{"):
+        return line
+    return _COMPOSE_PREFIX.sub("", line, count=1)
 
 
 def _coerce_request_row(payload: dict[str, Any]) -> dict[str, Any]:
@@ -38,6 +51,7 @@ def parse_request_logs(log_path: str | Path) -> pd.DataFrame:
         return pd.DataFrame(columns=REQUEST_COLUMNS)
 
     for line in path.read_text(encoding="utf-8").splitlines():
+        line = _strip_compose_prefix(line)
         if not line.strip():
             continue
         try:
