@@ -16,14 +16,18 @@ sentence-transformers models running on CPU.
 
 | Endpoint | Purpose |
 | --- | --- |
-| `POST /embed` | Embed a single text with a chosen model; returns the vector, dimensions, and whether it was a cache hit |
+| `POST /embed` | Embed a single text with a chosen model; returns the vector, dimensions, and whether it was a cache hit. Optional `input_type` (`query` or `passage`) applies the model's configured prefix |
 | `POST /compare` | Embed two texts and return their cosine similarity/distance |
 | `GET /models` | List the available models |
 | `GET /health` | Liveness check (no inference) |
 | `/` | Minimal browser UI for trying the service |
 
-Three models are served, declared in `models.yaml` (adding a model is a config change, not a
-code change):
+`models.yaml` is the catalog of known models (adding a model is a config change, not a code
+change). `ENABLED_MODELS` (comma-separated, default in Docker: the original three) selects which
+of them a process loads, so memory stays bounded as the catalog grows. Models trained with input
+prefixes (e5's `query: `/`passage: `, bge's query instruction) declare them as `query_prefix` /
+`passage_prefix`; the service applies them when the caller sends `input_type`, and the harness
+always does. The original three models:
 
 | Name | Checkpoint | Dims | Intended use |
 | --- | --- | --- | --- |
@@ -117,6 +121,24 @@ export EVAL_BASE_URL=http://localhost:8000
 Outputs land in `eval/results/`: `perf/perf_summary.csv`, `quality/quality_summary.csv`,
 `comparison.md` (including the measured-vs-published section), and `run_manifest.json`
 (git SHA, dataset checksums, library versions, seeds — everything needed to reproduce a run).
+
+Systems that are not served over HTTP — the BM25 lexical baseline and large reference models —
+are evaluated offline with the same loader, text protocol, metrics and per-query output.
+Running a served model offline reproduces its service score exactly (verified for `minilm` on
+SciFact), so the two paths are directly comparable:
+
+```bash
+uv run python -m eval.quality.offline --system bm25
+uv run python -m eval.quality.offline --system dense --model minilm
+```
+
+Every run writes per-query scores to `eval/results/quality/per_query/`. Paired significance
+tests (randomization test, bootstrap confidence intervals, Holm correction) compare all systems
+on a dataset:
+
+```bash
+uv run python -m eval.quality.stats --dataset scifact --metric nDCG@10
+```
 
 Validate the harness against the official scorer, and run the unit tests:
 
