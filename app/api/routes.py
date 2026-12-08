@@ -43,13 +43,13 @@ def embed(payload: EmbedRequest) -> EmbedResponse:
             f"Available: {[m.name for m in registry.list()]}.",
         )
 
-    key = make_key(model.name, payload.text)
+    key = make_key(model.name, payload.text, payload.input_type)
 
     start = time.perf_counter()
     vector = cache.get(key)
     cache_hit = vector is not None
     if vector is None:
-        vector = model.embed(payload.text)
+        vector = model.embed(payload.text, payload.input_type)
         cache.set(key, vector)
     latency_ms = (time.perf_counter() - start) * 1000
 
@@ -135,6 +135,12 @@ def health() -> HealthResponse:
 @router.get("/models", response_model=list[ModelInfo])
 def list_models() -> list[ModelInfo]:
     return [
-        ModelInfo(name=m.name, dims=m.dims, description=m.description)
+        ModelInfo(
+            name=m.name,
+            dims=m.dims,
+            description=m.description,
+            query_prefix=m.query_prefix,
+            passage_prefix=m.passage_prefix,
+        )
         for m in registry.list()
     ]

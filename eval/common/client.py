@@ -13,6 +13,8 @@ class ModelInfo:
     name: str
     dims: int
     description: str
+    query_prefix: str = ""
+    passage_prefix: str = ""
 
 
 @dataclass(frozen=True)
@@ -73,6 +75,8 @@ class EmbeddingClient:
                     name=str(item["name"]),
                     dims=int(item["dims"]),
                     description=str(item.get("description", "")),
+                    query_prefix=str(item.get("query_prefix", "")),
+                    passage_prefix=str(item.get("passage_prefix", "")),
                 )
             )
         return models
@@ -84,10 +88,13 @@ class EmbeddingClient:
             raise ValueError(f"Missing expected models from /models: {missing}")
         return {name: available[name] for name in expected_models}
 
-    def embed(self, model_name: str, text: str) -> EmbedResult:
+    def embed(self, model_name: str, text: str, input_type: str | None = None) -> EmbedResult:
+        body: dict[str, Any] = {"model_name": model_name, "text": text}
+        if input_type is not None:
+            body["input_type"] = input_type
         response = self.session.post(
             f"{self.base_url}/embed",
-            json={"model_name": model_name, "text": text},
+            json=body,
             timeout=self.timeout,
         )
         response.raise_for_status()

@@ -6,6 +6,9 @@ services:
     environment:
       MODELS_CONFIG_PATH: /app/models.yaml
       HF_HOME: /cache/hf
+      # Subset of models.yaml to load (comma-separated). Defaults to the
+      # original three so adding catalog entries never grows memory silently.
+      ENABLED_MODELS: ${ENABLED_MODELS:-minilm,mpnet,multilingual}
     volumes:
       # Persist downloaded model weights across restarts / rebuilds.
       - hf-cache:/cache/hf
