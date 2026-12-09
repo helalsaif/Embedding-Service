@@ -1,0 +1,48 @@
+{
+  "corpus_passages": 2752,
+  "corpus_sha256": "b2a85fdb8de1caadaf66a9405100a49d66840ef151bcdf89d3871b5a13474b3a",
+  "corpus_source": "eval/datasets/construction/corpus.draft.jsonl",
+  "dataset": "construction-pilot",
+  "human_sample": {
+    "chosen": "before any LLM grading, to mix OSHA/author questions and sources",
+    "queries": [
+      "p02",
+      "p08",
+      "p13",
+      "p17",
+      "p23"
+    ]
+  },
+  "llm_judge": "Claude Opus 5.5 (claude-opus-5-5) via Claude Code subagents; prompt in annotation/llm_judge_prompt.md; protocol v0.1",
+  "pool_depth": 10,
+  "pool_seed": 20261208,
+  "pool_systems": [
+    "bm25",
+    "minilm",
+    "mpnet",
+    "multilingual"
+  ],
+  "pooled_pairs": 650,
+  "qrels": {
+    "annotators": 1,
+    "judge": "human",
+    "judged": 650,
+    "note": "Graded by the thesis author alone; no inter-annotator agreement yet.",
+    "queries": 25,
+    "queries_without_relevant": 0,
+    "relevant": 58,
+    "ungraded": 0
+  },
+  "queries": 25,
+  "queries_by_origin": {
+    "author": 10,
+    "llm-draft": 0,
+    "osha-loi": 15
+  },
+  "spot_check": {
+    "rule": "half LLM-relevant, half LLM-not-relevant, round-robin over human_sample queries, shuffled",
+    "seed": 20261209,
+    "size": 10
+  },
+  "status": "pilot: draft corpus (Gate 1 not frozen), single annotator"
+}
