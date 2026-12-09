@@ -62,6 +62,16 @@ def load_hf_model_ids(models_yaml: Path, model_names: list[str]) -> dict[str, st
     return {name: by_name[name] for name in model_names}
 
 
+def load_prefixes(models_yaml: Path, model_names: list[str]) -> dict[str, tuple[str, str]]:
+    """Map model names to their (query_prefix, passage_prefix) from the service config."""
+    entries = yaml.safe_load(models_yaml.read_text(encoding="utf-8"))
+    by_name = {
+        str(e["name"]): (str(e.get("query_prefix", "") or ""), str(e.get("passage_prefix", "") or ""))
+        for e in entries
+    }
+    return {name: by_name.get(name, ("", "")) for name in model_names}
+
+
 def check_metric_math(
     pytrec_eval: Any,
     qrels: dict[str, dict[str, int]],
@@ -134,13 +144,16 @@ def check_embedding_parity(
     service_vectors: np.ndarray,
     sample_size: int,
     seed: int,
+    passage_prefix: str = "",
 ) -> dict[str, Any]:
     """Encode a seeded sample directly with sentence-transformers and compare."""
     from sentence_transformers import SentenceTransformer
 
     rng = random.Random(seed)
     indices = sorted(rng.sample(range(len(ids)), min(sample_size, len(ids))))
-    sample_texts = [texts[i] for i in indices]
+    # Corpus vectors from the service were embedded as passages, so the
+    # reference encoder must see the same passage prefix.
+    sample_texts = [passage_prefix + texts[i] for i in indices]
 
     reference = SentenceTransformer(hf_model_id).encode(
         sample_texts, convert_to_numpy=True, show_progress_bar=False
@@ -187,6 +200,7 @@ def main() -> None:
     cache_dir = Path(str(quality_cfg["vector_cache_dir"]))
     model_names = [str(m) for m in config["models"]]
     hf_ids = load_hf_model_ids(args.models_yaml, model_names)
+    prefixes = load_prefixes(args.models_yaml, model_names)
     seed = int(config["seed"])
 
     report: dict[str, Any] = {
@@ -204,11 +218,14 @@ def main() -> None:
             corpus_ids, corpus_texts, query_ids, query_texts, qrels = load_dataset(dataset_dir)
 
             for model_name in model_names:
+                query_prefix, passage_prefix = prefixes[model_name]
                 corpus_vectors, _ = embed_texts_with_cache(
-                    client, model_name, dataset_name, ds_sha, "corpus", corpus_ids, corpus_texts, cache_dir
+                    client, model_name, dataset_name, ds_sha, "corpus", corpus_ids, corpus_texts, cache_dir,
+                    input_type="passage", prefix=passage_prefix,
                 )
                 query_vectors, _ = embed_texts_with_cache(
-                    client, model_name, dataset_name, ds_sha, "queries", query_ids, query_texts, cache_dir
+                    client, model_name, dataset_name, ds_sha, "queries", query_ids, query_texts, cache_dir,
+                    input_type="query", prefix=query_prefix,
                 )
 
                 key = f"{dataset_name}/{model_name}"
@@ -223,7 +240,8 @@ def main() -> None:
                 # Parity is model-level; run it once per model on the primary dataset.
                 if dataset_name == str(quality_cfg["primary_dataset"]) and model_name not in report["checks"]["embedding_parity"]:
                     parity = check_embedding_parity(
-                        hf_ids[model_name], corpus_ids, corpus_texts, corpus_vectors, args.parity_sample, seed
+                        hf_ids[model_name], corpus_ids, corpus_texts, corpus_vectors, args.parity_sample, seed,
+                        passage_prefix=passage_prefix,
                     )
                     report["checks"]["embedding_parity"][model_name] = parity
                     if parity["status"] == "fail":

@@ -7,3 +7,18 @@
 - name: multilingual
   hf_model_id: paraphrase-multilingual-MiniLM-L12-v2
   description: Multilingual embeddings across 50+ languages (384 dims).
+# Candidate compact models for the domain-gap study (WP2). Prefixes follow each
+# model card; verify them there before reporting results. Not loaded unless
+# listed in ENABLED_MODELS.
+- name: bge-small
+  hf_model_id: BAAI/bge-small-en-v1.5
+  description: Compact English retrieval model with query instruction (384 dims).
+  query_prefix: "Represent this sentence for searching relevant passages: "
+- name: e5-small
+  hf_model_id: intfloat/e5-small-v2
+  description: Compact English retrieval model with query/passage prefixes (384 dims).
+  query_prefix: "query: "
+  passage_prefix: "passage: "
+- name: gte-small
+  hf_model_id: thenlper/gte-small
+  description: Compact English general text embeddings, no prefixes (384 dims).

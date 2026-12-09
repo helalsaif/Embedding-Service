@@ -1,0 +1,26 @@
+﻿query_id,origin,text,url,notes
+p01,osha-loi,Are shoring or other protective systems required for test pits that will not be entered by employees?,https://www.osha.gov/laws-regs/standardinterpretations/2009-10-13-0,Condensed from the letter; OSHA cited 1926.652(a)(1)
+p02,osha-loi,"Can we remove the ladder from a trench box while employees work inside, as long as it is kept ready at the exit point?",https://www.osha.gov/laws-regs/standardinterpretations/2009-03-17,Condensed from the letter; OSHA cited 1926.651(c)(2)
+p03,osha-loi,"If a registered professional engineer designs the sloping and benching for an excavation, does the design have to follow Appendix B?",https://www.osha.gov/laws-regs/standardinterpretations/2013-05-02,"Condensed from the letter; OSHA cited 1926.652(b)(4), Appendix B to Subpart P"
+p04,osha-loi,"Do you have to prove guardrails, safety nets and personal fall arrest are infeasible before using a safety monitor on a low-slope roof 50 feet or less wide?",https://www.osha.gov/laws-regs/standardinterpretations/2012-04-20,"Condensed from the letter; OSHA cited 1926.501(b)(10), 1926.502(h)"
+p05,osha-loi,Is a 6 inch gap between the posts of sections of a freestanding modular guardrail system a violation?,https://www.osha.gov/laws-regs/standardinterpretations/2014-08-26,Condensed from the letter; OSHA cited 1926.502(b)
+p06,osha-loi,Can a stepladder be used as a non-self-supporting ladder if the bottom is footed or tied off so it cannot slip?,https://www.osha.gov/laws-regs/standardinterpretations/2010-01-21,Condensed from the letter; OSHA cited 1926.1053(b)(4)
+p07,osha-loi,Can a worker stand on the top step of a 48 inch step stool?,https://www.osha.gov/laws-regs/standardinterpretations/2014-07-08,"Condensed from the letter; OSHA cited 1926.1050(b), 1926.1053(b)(13)"
+p08,osha-loi,"When may the space between scaffold planks, or between planks and uprights, be more than one inch?",https://www.osha.gov/laws-regs/standardinterpretations/2010-03-02-3,Condensed from the letter; OSHA cited 1926.451(b)(1)
+p09,osha-loi,Can the width of the workbench on a pump jack scaffold be used to get the correct toprail height?,https://www.osha.gov/laws-regs/standardinterpretations/2011-05-24,Condensed from the letter; OSHA cited 1926.452(j)(3)
+p10,osha-loi,At what distance from an unprotected edge does a worker doing steel erection with a fall of more than 15 feet need fall protection?,https://www.osha.gov/laws-regs/standardinterpretations/2011-04-22,Condensed from the letter; OSHA cited 1926.760(a)
+p11,osha-loi,How should the work zone be marked when a crane is lifting near power lines?,https://www.osha.gov/laws-regs/standardinterpretations/2012-03-29,Condensed from the letter; OSHA cited 1926.1408(a)(2)
+p12,osha-loi,Can a damaged extension cord be repaired by replacing the plug with an approved cord cap?,https://www.osha.gov/laws-regs/standardinterpretations/2010-04-04,"Condensed from the letter; OSHA cited 1926.403(a), 1926.404(b)(1)(iii)"
+p13,osha-loi,Can a leaf blower be used to blow silica dust off clothing and equipment?,https://www.osha.gov/laws-regs/standardinterpretations/2020-08-19,Condensed from the letter; OSHA cited 1926.1153
+p14,osha-loi,Is removing a small amount of asbestos pipeline wrap that fits in one 60 x 60 inch glovebag considered Class III work?,https://www.osha.gov/laws-regs/standardinterpretations/2017-08-15,Condensed from the letter; OSHA cited 1926.1101(b)
+p15,osha-loi,What do qualified designer and engineer qualified in structural design mean for tiered single post concrete shoring?,https://www.osha.gov/laws-regs/standardinterpretations/2012-11-26,Condensed from the letter; OSHA cited 1926.703(b)(8)(i)
+p16,author,How long do we have to keep newly poured concrete moist and protected while it cures?,,Target: UFGS 03 30 53 cast-in-place concrete
+p17,author,What vibration limits or monitoring are required when blasting rock near existing structures?,,Target: UFGS 31 23 06 surface blasting
+p18,author,What is the minimum air and substrate temperature allowed when installing exterior foam insulation and finish coats?,,Target: UFGS 07 24 00 EIFS
+p19,author,What leak or pressure testing has to be done on a fuel storage tank before putting it into service or backfilling?,,Target: UFGS 33 56 10 fuel storage tanks
+p20,author,What types of soil or organic material are prohibited in highway embankment fill?,,Target: FDOT 120 excavation and embankment
+p21,author,How soon after stressing post-tensioning tendons on a bridge do the ducts have to be grouted?,,Target: FDOT 462 post-tensioning
+p22,author,How is demolition and removal of an existing bridge measured and paid for under the contract?,,Target: FDOT 110 removal of existing bridges (payment/measurement)
+p23,author,How many minutes of fire resistance do load-bearing walls need in a two-storey dwelling?,,Target: Approved Document B fire safety (UK wording)
+p24,author,What is the minimum guardrail height for stairs and balconies in a residential building?,,Target: Approved Document K protection from falling (US wording)
+p25,author,What airtightness testing is required for a newly built home to verify air leakage?,,Target: Approved Document L energy efficiency (US/neutral wording)

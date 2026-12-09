@@ -122,6 +122,7 @@ for model in $MODELS; do
         --since "$start_ts" \
         --until "$end_ts" \
         --no-color \
+        --no-log-prefix \
         > "$log_file"
 
       echo "${run_id},${model},${cache_mode},${users},${RUN_SECONDS},${warmup_exit_code},${measured_exit_code},${start_ts},${end_ts},${prefix},${log_file}" >> "$INDEX_FILE"

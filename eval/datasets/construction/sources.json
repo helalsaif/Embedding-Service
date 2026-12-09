@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "sources": [
+    {
+      "id": "osha-1926-2025",
+      "name": "OSHA 29 CFR Part 1926 (2025 annual edition)",
+      "url": "https://www.govinfo.gov/content/pkg/CFR-2025-title29-vol8/xml/CFR-2025-title29-vol8.xml",
+      "filename": "CFR-2025-title29-vol8.xml",
+      "format": "cfr_xml",
+      "license": "U.S. Government work; public domain under 17 U.S.C. § 105",
+      "license_url": "https://www.govinfo.gov/about/policies"
+    },
+    {
+      "id": "ufgs-master-2026-05",
+      "name": "Unified Facilities Guide Specifications Master (May 2026)",
+      "url": "https://legacy.wbdg.org/FFC/DOD/UFGS/UFGS_M.zip",
+      "filename": "UFGS_M-2026-05.zip",
+      "format": "ufgs_zip",
+      "max_passages": 600,
+      "license": "U.S. Government work; public domain under 17 U.S.C. § 105",
+      "license_url": "https://www.wbdg.org/dod/ufgs"
+    },
+    {
+      "id": "fdot-2018-07",
+      "name": "FDOT Standard Specifications for Road and Bridge Construction (July 2018)",
+      "url": "https://www.fdot.gov/docs/default-source/programmanagement/Implemented/SpecBooks/July2018/Files/718eBook.pdf",
+      "filename": "fdot-standard-specifications-2018-07.pdf",
+      "format": "sectioned_pdf",
+      "max_passages": 500,
+      "license": "Florida public record; public domain under Fla. Const. art. I § 24 and Microdecisions, Inc. v. Skinner",
+      "license_url": "https://copyright.lib.harvard.edu/states/florida/"
+    },
+    {
+      "id": "code-accord-v1",
+      "name": "CODE-ACCORD English regulations sentence extracts v1.0.0",
+      "url": "https://zenodo.org/api/records/10210022/files/Accord-Project%2FCODE-ACCORD-v1.0.0.zip/content",
+      "filename": "CODE-ACCORD-v1.0.0.zip",
+      "format": "code_accord_zip",
+      "license": "Creative Commons Attribution 4.0 International (CC BY 4.0)",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "expected_checksum": "md5:57e2efa465f41e2f582db62810fb50f5"
+    }
+  ]
+}

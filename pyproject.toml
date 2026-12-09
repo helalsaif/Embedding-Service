@@ -38,6 +38,9 @@ dev = [
   "pandas",
   "requests",
 ]
+eval-data = [
+    "pypdf>=6.16.1",
+]
 # Validation of the eval harness against the official TREC scorer (pytrec_eval).
 # Kept out of `dev` so the default environment stays light; install with
 # `uv sync --group eval-validate`.

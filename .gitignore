@@ -44,7 +44,10 @@ htmlcov/
 eval/results/**
 !eval/results/.gitkeep
 eval/datasets/scifact/raw/
+eval/datasets/construction/raw/
 
 # macOS
 .DS_Store
 
+# Pilot corpus is a copy of corpus.draft.jsonl; recreate with `pilot init`.
+eval/datasets/construction-pilot/corpus.jsonl
