@@ -26,7 +26,7 @@ TAG_RE = re.compile(r"<[^>]+>")
 UFGS_SECNO_RE = re.compile(r"<SCN[^>]*>(.*?)</SCN>", re.IGNORECASE | re.DOTALL)
 UFGS_TITLE_RE = re.compile(r"<STL[^>]*>(.*?)</STL>", re.IGNORECASE | re.DOTALL)
 DOT_SECTION_RE = re.compile(
-    r"^(?:SECTION\s+)?"
+    r"^(?P<prefix>SECTION\s+)?"
     r"(?P<number>(?:\d{1,2}-\d{2}(?:\.\d+)*(?:\(\d+\))?)|"
     r"(?:\d{3}(?:-\d+(?:\.\d+)*)?)|(?:\d{4}(?:\.\d+)*))"
     r"\s+(?P<title>[A-Z][A-Za-z0-9 ,/&()'’.-]{3,})$"
@@ -300,9 +300,88 @@ def extract_code_accord_sections(path: Path) -> Iterator[RawSection]:
             document_name = Path(normalized_name).stem
             yield RawSection(
                 section_id=document_name,
-                title=f"CODE-ACCORD English Regulations — {document_name}",
+                title=code_accord_title(document_name),
                 paragraphs=tuple(rows),
             )
+
+
+# Subjects of England's Approved Documents (Building Regulations 2010). Used to
+# turn CODE-ACCORD file names into titles that describe the passage content.
+APPROVED_DOCUMENT_SUBJECTS = {
+    "A": "Structure",
+    "B": "Fire safety",
+    "C": "Site preparation and resistance to contaminants and moisture",
+    "D": "Toxic substances",
+    "E": "Resistance to the passage of sound",
+    "F": "Ventilation",
+    "G": "Sanitation, hot water safety and water efficiency",
+    "H": "Drainage and waste disposal",
+    "J": "Combustion appliances and fuel storage systems",
+    "K": "Protection from falling, collision and impact",
+    "L": "Conservation of fuel and power",
+    "M": "Access to and use of buildings",
+    "O": "Overheating",
+    "P": "Electrical safety in dwellings",
+    "Q": "Security in dwellings",
+    "R": "Infrastructure for electronic communications",
+    "S": "Infrastructure for charging electric vehicles",
+    "7": "Materials and workmanship",
+}
+# Documents split into a dwellings volume and a non-dwellings volume.
+DWELLING_VOLUMES = {"B", "F", "L", "M"}
+APPROVED_DOCUMENT_RE = re.compile(
+    r"Doc(?:ument)?_\s*(?P<doc>[A-Z]|7)(?=[_\-\s.]|$)"
+    r"(?:[_\s]*(?:Volume|vol|V)[_\s]*(?P<vol>\d))?"
+)
+
+
+def code_accord_title(document_name: str) -> str:
+    """Readable title for a CODE-ACCORD file, e.g.
+    'Approved Document L: Conservation of fuel and power — Volume 1: Dwellings
+    (England Building Regulations)'. Falls back to a cleaned file name."""
+    match = APPROVED_DOCUMENT_RE.search(document_name)
+    if not match or match.group("doc") not in APPROVED_DOCUMENT_SUBJECTS:
+        cleaned = re.sub(r"^CSV-All-Semi-Filtered-Sentences-Text-", "", document_name)
+        cleaned = re.sub(r"[-_]?Content(\.txt)?(\s*\(\d+\))?$", "", cleaned)
+        return f"England Building Regulations — {normalize_text(cleaned.replace('_', ' '))}"
+
+    doc, volume = match.group("doc"), match.group("vol")
+    title = f"Approved Document {doc}: {APPROVED_DOCUMENT_SUBJECTS[doc]}"
+    if volume:
+        title += f" — Volume {volume}"
+        if doc in DWELLING_VOLUMES:
+            title += ": Dwellings" if volume == "1" else ": Buildings other than dwellings"
+    return f"{title} (England Building Regulations)"
+
+
+def match_dot_heading(line: str) -> re.Match[str] | None:
+    """Return the heading match if `line` is a DOT specification section heading.
+
+    Rejects lines that only look like headings:
+    - a bare three-digit number without a 'SECTION' prefix is body text that
+      happens to start with a number (e.g. '120 VAC, supply the appropriate ...');
+    - table-of-contents lines (dot leaders, or a trailing page reference).
+    """
+    match = DOT_SECTION_RE.fullmatch(line)
+    if match is None:
+        return None
+    if re.fullmatch(r"\d{3}", match.group("number")) and not match.group("prefix"):
+        return None
+    if re.search(r"\.{3,}|…", line) or re.search(r"\s\d+-\d+$", line):
+        return None
+    return match
+
+
+def split_dot_heading(title: str) -> tuple[str, str]:
+    """Split a heading that ran into its first sentence.
+
+    '684-2.1 Description. Furnish and install a device ...' becomes the title
+    'Description.' and the body text 'Furnish and install a device ...'.
+    """
+    head, separator, rest = title.partition(". ")
+    if separator and rest.strip():
+        return f"{head}.", rest.strip()
+    return title, ""
 
 
 def extract_pdf_sections(path: Path) -> Iterator[RawSection]:
@@ -320,10 +399,7 @@ def extract_pdf_sections(path: Path) -> Iterator[RawSection]:
         line
         for page_lines in pages
         for raw_line in page_lines
-        if (line := normalize_text(raw_line))
-        and DOT_SECTION_RE.fullmatch(line)
-        and not re.search(r"\s\d+-\d+$", line)
-        and "....." not in line
+        if (line := normalize_text(raw_line)) and match_dot_heading(line)
     )
     current_id = ""
     current_title = ""
@@ -343,18 +419,14 @@ def extract_pdf_sections(path: Path) -> Iterator[RawSection]:
         page_text = "\n".join(page_lines)
         for raw_line in page_lines:
             line = normalize_text(raw_line)
-            match = DOT_SECTION_RE.fullmatch(line)
-            if (
-                match
-                and heading_counts[line] <= 2
-                and not re.search(r"\s\d+-\d+$", line)
-                and "....." not in line
-            ):
+            match = match_dot_heading(line)
+            if match and heading_counts[line] <= 2:
                 if current_id and (section := emit()):
                     yield section
                 current_id = match.group("number")
-                current_title = f"FDOT {current_id} {match.group('title').title()}"
-                current_lines = []
+                heading, first_sentence = split_dot_heading(match.group("title"))
+                current_title = f"FDOT {current_id} {heading.title()}"
+                current_lines = [first_sentence] if first_sentence else []
             elif current_id:
                 current_lines.append(line)
         if not current_id:

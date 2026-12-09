@@ -123,3 +123,70 @@ def test_freeze_promotes_approved_drafts(tmp_path: Path) -> None:
     assert (dataset_dir / "corpus.jsonl").exists()
     assert (dataset_dir / "provenance.tsv").exists()
     assert json.loads((dataset_dir / "gate1_freeze.json").read_text())["reviewer"] == "Human Reviewer"
+
+
+@pytest.mark.parametrize(
+    ("file_name", "expected"),
+    [
+        (
+            "CSV-All-Semi-Filtered-Sentences-Text-Approved_Document_L_Volume_1_Content",
+            "Approved Document L: Conservation of fuel and power — Volume 1: Dwellings "
+            "(England Building Regulations)",
+        ),
+        (
+            "CSV-All-Semi-Filtered-Sentences-Text-Approved_Document_ M_V2_Content",
+            "Approved Document M: Access to and use of buildings — Volume 2: "
+            "Buildings other than dwellings (England Building Regulations)",
+        ),
+        (
+            "CSV-All-Semi-Filtered-Sentences-Text-Approved_Doc_G-Content",
+            "Approved Document G: Sanitation, hot water safety and water efficiency "
+            "(England Building Regulations)",
+        ),
+        (
+            "CSV-All-Semi-Filtered-Sentences-Text-Doc_A",
+            "Approved Document A: Structure (England Building Regulations)",
+        ),
+        (
+            "CSV-All-Semi-Filtered-Sentences-Text-Approved_Document_R_vol_2-Content.txt",
+            "Approved Document R: Infrastructure for electronic communications — Volume 2 "
+            "(England Building Regulations)",
+        ),
+        (
+            "CSV-All-Semi-Filtered-Sentences-Text-Something_Else-Content.txt",
+            "England Building Regulations — Something Else",
+        ),
+    ],
+)
+def test_code_accord_title_is_readable(file_name: str, expected: str) -> None:
+    from eval.quality.construction.segment_passages import code_accord_title
+
+    assert code_accord_title(file_name) == expected
+
+
+@pytest.mark.parametrize(
+    ("line", "is_heading"),
+    [
+        ("120-2 Classifications Of Excavation.", True),
+        ("SECTION 120 EXCAVATION AND EMBANKMENT", True),
+        ("462-8.2.1.2 Tendons For Which Vacuum Assisted Filler Injection Will", True),
+        ("120 VAC, supply the appropriate voltage converter.", False),
+        ("431 Pipe Li", False),
+        ("931 Metal Accessory Materials For Concrete Pavement ... 1071", False),
+        ("105-8 Contractor Quality Control ......... 105-3", False),
+    ],
+)
+def test_match_dot_heading(line: str, is_heading: bool) -> None:
+    from eval.quality.construction.segment_passages import match_dot_heading
+
+    assert (match_dot_heading(line) is not None) is is_heading
+
+
+def test_split_dot_heading_moves_first_sentence_to_body() -> None:
+    from eval.quality.construction.segment_passages import split_dot_heading
+
+    assert split_dot_heading("Description. Furnish and install a device server") == (
+        "Description.",
+        "Furnish and install a device server",
+    )
+    assert split_dot_heading("Classifications Of Excavation.") == ("Classifications Of Excavation.", "")
